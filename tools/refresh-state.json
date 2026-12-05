@@ -31,14 +31,13 @@
     {
       "date": "2026-12-05",
       "done": [
-        "A"
-      ],
-      "pending": [
+        "A",
         "B",
         "C",
         "D"
       ],
-      "note": "Weekly run in progress (monthly not due until Dec 15)."
+      "pending": [],
+      "note": "Weekly run only (monthly not due until Dec 15). Jobs: +Addison, +Buffalo Grove, +Palatine, +Highland Park; removed New Lenox, Wood Dale, Bensenville full-time (closed). Deadlines extended: Calumet City, Oakbrook Terrace, Sauk Village. IFSI: 122 classes (171 sessions)."
     }
   ]
 }
