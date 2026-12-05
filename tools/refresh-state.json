@@ -27,6 +27,18 @@
       ],
       "pending": [],
       "note": "Weekly run only (monthly not due until Dec 15). Jobs: +Carpentersville, +Frankfort; removed Palos Heights, Lansing, Schiller Park, Greater Round Lake (closed) and North Palos, Oak Park (no longer posted). IFSI: 108 classes (154 sessions)."
+    },
+    {
+      "date": "2026-12-05",
+      "done": [
+        "A"
+      ],
+      "pending": [
+        "B",
+        "C",
+        "D"
+      ],
+      "note": "Weekly run in progress (monthly not due until Dec 15)."
     }
   ]
 }
