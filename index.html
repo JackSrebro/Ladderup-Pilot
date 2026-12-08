@@ -1360,7 +1360,7 @@ $("#pf-cancel").addEventListener("click", () => { $("#prof-form").hidden = true;
 const STAGES = {
   new:{t:"Brand New", s:"Just starting to look into it", rung:1}, emtclass:{t:"In EMT Class", rung:2},
   academy:{t:"In Fire Academy", rung:3}, medicschool:{t:"In Paramedic School", rung:4, certs:["emt"]},
-  between:{t:"Between Steps", s:"Not in a class right now", rung:1},
+  between:{t:"Between Steps", rung:1},
   // Retired choices: licenses are picked on the next screen. Kept so older saved answers still read correctly.
   emt:{t:"Licensed EMT", rung:3, certs:["emt"], hidden:true}, medic:{t:"Licensed Paramedic", rung:3, certs:["emt","medic"], hidden:true},
   ffcert:{t:"Certified Firefighter", rung:5, certs:["ffii"], hidden:true},
