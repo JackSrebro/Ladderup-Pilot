@@ -2,7 +2,7 @@
    Every row was checked against its source page on the date in `checked`.
    null means the source does not publish that value. */
 window.LADDER_DATA = {
-  updated: "2026-12-05",
+  updated: "2026-12-07",
   region: "Will County + southwest suburbs",
   /* Public sign-up form (Google Form). Leave "" to use the built-in waitlist. */
   signupForm: "https://docs.google.com/forms/d/e/1FAIpQLSdQe1j7_XIkkeYRCO91B2UxG5dtcokpOR0wqA_sxu9343R5eA/viewform",
@@ -12,7 +12,7 @@ window.LADDER_DATA = {
   /* apply: where a student starts an application (null = no online application right now; see applyNote)
      sponsor (academies): "open" = anyone can enroll, "sponsored" = must be on a fire department */
   programs: [
-    {"id":"harper-emt","apply":"https://harpercollege.formstack.com/forms/limited_enrollment_application_emtb_spring_2027","applyNote":"Apply to Harper first if you haven't, then submit the Spring 2027 limited-enrollment EMT form.","type":"emt","name":"Emergency Medical Technician Certificate","provider":"Harper College","city":"Palatine","lat":42.114,"lng":-88.043,"cost":null,"costNote":"Tuition not listed on the program page. Not eligible for financial aid.","length":"9 credit hours in three modules (EMS 111, 112, 113)","schedule":"Limited enrollment. Taught at Northwest Community Hospital.","status":"open","statusNote":"Spring 2027 applications are open until Dec 18, 2026 (8 AM).","reqs":"Age 18, high school diploma or GED, 2.0 Harper GPA, EMS 111 prerequisite and health requirements","contact":"(847) 925-6700","url":"https://www.harpercollege.edu/academics/public-service/emergency-medical-services/emt.php","checked":"2026-12-05"},
+    {"id":"harper-emt","apply":"https://harpercollege.formstack.com/forms/limited_enrollment_application_emtb_spring_2027","applyNote":"Apply to Harper first if you haven't, then submit the Spring 2027 limited-enrollment EMT form.","type":"emt","name":"Emergency Medical Technician Certificate","provider":"Harper College","city":"Palatine","lat":42.114,"lng":-88.043,"cost":null,"costNote":"Tuition not listed on the program page. Not eligible for financial aid.","length":"9 credit hours in three modules (EMS 111, 112, 113)","schedule":"Limited enrollment. Taught at Northwest Community Hospital.","status":"open","statusNote":"Spring 2027 applications are open until Dec 18, 2026 (8 AM).","reqs":"Age 18, high school diploma or GED, 2.0 Harper GPA, EMS 111 prerequisite and health requirements","contact":"(847) 925-6700","url":"https://www.harpercollege.edu/academics/public-service/emergency-medical-services/emt.php","checked":"2026-12-07"},
     {"id":"harper-pm","apply":"https://harpercollege.my.site.com/apply/","applyNote":"Apply to Harper, schedule the EMT validation exam, then get the paramedic application after you pass.","type":"medic","name":"Paramedic Certificate","provider":"Harper College + Northwest Community Healthcare EMS","city":"Palatine","lat":42.114,"lng":-88.043,"cost":null,"costNote":"Tuition not listed on the program page.","length":"39 credit hours over two semesters, fall through spring","schedule":"Starts each fall. Classroom, lab, hospital and field clinicals.","status":"check","statusNote":"The fall 2026 window (Mar 2–Jun 8) is closed. The next window isn't posted yet.","reqs":"Age 18, current EMT or AEMT license, AHA CPR card, 75% or higher on the EMT validation exam","contact":"(847) 925-6700","url":"https://www.harpercollege.edu/academics/public-service/emergency-medical-services/paramedic.php","checked":"2026-12-05"},
     {"id":"cod-emt","apply":"https://cod.elluciancrmrecruit.com/Apply/","applyNote":"Apply to COD ($20 fee), meet placement, finish the background check, then register.","type":"emt","name":"Emergency Medical Technician (FIRE 2271)","provider":"College of DuPage","city":"Glen Ellyn","lat":41.866,"lng":-88.065,"cost":null,"costNote":"Tuition is listed per section in the class schedule. About $200 extra for the access code if not bought at the bookstore.","length":"10 credits, at least 180 hours","schedule":"Offered each semester. Find sections under Fire Science 2271.","status":"open","statusNote":"Register for an upcoming semester after you're accepted to COD.","reqs":"Age 18, high school diploma or equivalent by the exam date, reading/writing placement, background check, health insurance and health requirements","contact":"(630) 942-2107","url":"https://www.cod.edu/academics/programs/fire/emt/","checked":"2026-12-05"},
     {"id":"cod-pm","apply":null,"applyNote":"Each partner hospital has its own application packet and $25 fee.","type":"medic","name":"Paramedic Program","provider":"College of DuPage + partner hospitals (Advocate Good Samaritan, Edward, Loyola, Northwestern Central DuPage)","city":"Glen Ellyn","lat":41.866,"lng":-88.065,"cost":null,"costNote":"Tuition not listed. $25 fee per partner application.","length":"Set by each partner hospital program","schedule":"Each partner sets its own dates and class times.","status":"check","statusNote":"All four 2027 application windows are closed. Check back for the next cycle.","reqs":"Entrance exam and interview. Anatomy and physiology preferred. In-district applicants get priority.","contact":"(630) 942-2800","url":"https://www.cod.edu/academics/programs/fire/paramedic-program.html","checked":"2026-12-05"},
@@ -153,47 +153,46 @@ window.LADDER_DATA = {
   /* Open postings. type: "full" (default) or "part" (part-time / paid-on-call). deadline: ISO date, or null when open until filled.
      needs: certifications required (emt | medic | cpat | ffii), or null when the posting doesn't say. */
   jobs: [
-    {"id":"j-manteno","deptId":"manteno","needs":["medic"],"needsNote":null,"dept":"Manteno Community FPD","title":"Firefighter/Paramedic","city":"Manteno","lat":41.25,"lng":-87.83,"deadline":null,"deadlineNote":"Open until filled.","pay":73777.03,"payNote":"Effective Jan 1, 2027.","reqs":["Paramedic license at time of application","Under 35 unless previously a full-time Illinois firefighter","$48 non-refundable application processing fee"],"apply":"https://www.applytoserve.com/Application.aspx?ID=826","source":"https://www.theblueline.com/findAJob/view/40244","sourceName":"The Blue Line","fee":null,"checked":"2026-12-05"},
-    {"id":"j-franklinpark","runs":{"stations":2,"calls":{"2023":4004,"2024":4563,"2025":4138}},"applyTip":"On National Testing Network, search the job list for Franklin Park Fire Department.","needs":null,"needsNote":"Requirements not listed in the posting summary","dept":"Franklin Park Fire Department","title":"Firefighter/Paramedic","city":"Franklin Park","lat":41.93,"lng":-87.87,"deadline":"2026-12-18","deadlineNote":"Due by 5:00 PM.","pay":78200.95,"payNote":"Rises to $80,546.98 on May 1, 2027; tops out at $119,014.78.","reqs":["National Testing Network FireTEAM exam, PSSA and PHQ"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2355","source":"https://www.theblueline.com/findAJob/view/40250","sourceName":"The Blue Line","fee":null,"deptId":"a-franklin-park","checked":"2026-12-05"},
+    {"id":"j-manteno","deptId":"manteno","needs":["medic"],"needsNote":null,"dept":"Manteno Community FPD","title":"Firefighter/Paramedic","city":"Manteno","lat":41.25,"lng":-87.83,"deadline":null,"deadlineNote":"Open until filled.","pay":73777.03,"payNote":"Effective Jan 1, 2027.","reqs":["Paramedic license at time of application","Under 35 unless previously a full-time Illinois firefighter","$48 non-refundable application processing fee"],"apply":"https://www.applytoserve.com/Application.aspx?ID=826","source":"https://www.theblueline.com/findAJob/view/40244","sourceName":"The Blue Line","fee":null,"checked":"2026-12-07"},
+    {"id":"j-franklinpark","runs":{"stations":2,"calls":{"2023":4004,"2024":4563,"2025":4138}},"applyTip":"On National Testing Network, search the job list for Franklin Park Fire Department.","needs":null,"needsNote":"Requirements not listed in the posting summary","dept":"Franklin Park Fire Department","title":"Firefighter/Paramedic","city":"Franklin Park","lat":41.93,"lng":-87.87,"deadline":"2026-12-18","deadlineNote":"Due by 5:00 PM.","pay":78200.95,"payNote":"Rises to $80,546.98 on May 1, 2027; tops out at $119,014.78.","reqs":["National Testing Network FireTEAM exam, PSSA and PHQ"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2355","source":"https://www.theblueline.com/findAJob/view/40250","sourceName":"The Blue Line","fee":null,"deptId":"a-franklin-park","checked":"2026-12-07"},
     {"id":"j-eastjoliet","deptId":"eastjoliet","needs":null,"needsNote":"Requirements on the Public Safety Testing posting","dept":"East Joliet FPD","title":"Firefighter/Paramedic","city":"Joliet","lat":41.52,"lng":-88.05,"deadline":null,"deadlineNote":"Ongoing testing. The agency pays the test fee.","pay":null,"payNote":null,"reqs":["See posting on Public Safety Testing"],"apply":"https://www.publicsafetytesting.com/career-path/positions/firefighter?preselected_position=1315","source":"https://www.publicsafetytesting.com/departments/east-joliet-FPD/firefighter-paramedic-41","sourceName":"Public Safety Testing","fee":0,"checked":"2026-12-05"},
     {"id":"j-homer","deptId":"homer","needs":null,"needsNote":"Requirements on the Public Safety Testing posting","dept":"Homer Township FPD","title":"Firefighter/Paramedic","city":"Homer Glen / Lockport","lat":41.605,"lng":-87.99,"deadline":null,"deadlineNote":"Ongoing testing. The agency pays the test fee.","pay":null,"payNote":null,"reqs":["See posting on Public Safety Testing"],"apply":"https://www.publicsafetytesting.com/career-path/positions/firefighter?preselected_position=1305","source":"https://www.publicsafetytesting.com/departments/homer-township-FPD/firefighter-paramedic-40","sourceName":"Public Safety Testing","fee":0,"checked":"2026-12-05"},
     {"id":"pt-wilmington","deptId":"wilmington","type":"part","needs":["ffii","emt"],"dept":"Wilmington FPD","title":"Part-Time Firefighter/EMT","city":"Wilmington","lat":41.3087,"lng":-88.1468,"deadline":null,"deadlineNote":"Rolling. The district lists part-time positions as available, with no deadline.","pay":null,"payHr":null,"payNote":null,"reqs":["Illinois Basic Operations Firefighter (or higher)","Illinois EMT-Basic license (the employment page also lists paramedic, but the application asks for EMT-B)","Age 18 or older","Valid Class B non-CDL (or higher) driver's license","High school diploma or equivalent","Part-time positions are for people who live outside the district"],"applyTip":"Download the part-time application or pick one up at the station. Questions: (815) 476-6675.","apply":"https://www.wilmingtonfire.org/wp-content/uploads/2026/01/Application-Part-Time-CURRENT-6.26.25.pdf","source":"https://www.wilmingtonfire.org/employment/","sourceName":"Wilmington FPD","fee":null,"checked":"2026-12-05"},
     {"id":"pt-braidwood","runs":{"stations":2,"calls":{"2023":1901,"2024":2028,"2025":2240}},"type":"part","status":"check","needs":["ffii","emt"],"dept":"Braidwood FPD","title":"Part-Time or Paid-On-Call Firefighter/EMT","city":"Braidwood","lat":41.2656,"lng":-88.214,"deadline":null,"deadlineNote":"No application window posted. Applications are dropped off at the station during business hours.","pay":null,"payHr":null,"payNote":null,"reqs":["Illinois EMT-B, EMT-I or Paramedic license","Firefighter II (Basic Operations) or Firefighter III (Advanced Technician)","Valid Class B non-CDL driver's license","Age 18 or older","High school diploma","Physical agility test"],"applyTip":"Call (815) 458-2000 to confirm part-time openings, then drop off the part-time or paid-on-call application at Station 1, 275 W. Main St., Braidwood.","apply":"https://braidwoodfire.org/wp-content/uploads/2018/01/parttimeapp.pdf","source":"https://braidwoodfire.org/employment/","sourceName":"Braidwood FPD","fee":null,"checked":"2026-12-05","deptId":"a-braidwood"},
     {"id":"pt-manhattan","deptId":"manhattan","type":"part","status":"check","needs":["ffii","emt"],"dept":"Manhattan FPD","title":"Part-Time Firefighter/EMT-B or Firefighter/Paramedic","city":"Manhattan","lat":41.4222,"lng":-87.9857,"deadline":null,"deadlineNote":"Posting dated Nov 1, 2023, with no closing date. Call to confirm it's still open.","pay":null,"payHr":19,"payNote":"$19.00/hour for Firefighter/EMT-B; $21.00/hour for Firefighter/Paramedic. 24 hours on, 48 off.","reqs":["Firefighter II or Basic Operations Firefighter (OSFM)","Illinois EMT-B license (paramedic preferred), able to test into the Silver Cross EMS System","Age 18 or older","Valid Illinois Class B non-CDL driver's license","High school diploma or GED"],"applyTip":"Apply in person with Deputy Chief David Piper at Station 81 headquarters, 15151 W. Vander Boegh Ct., Manhattan, Monday–Friday 8:30 AM–4 PM.","apply":"https://manhattanfire.org/wp-content/uploads/2023/11/The-Manhattan-Fire-Protection-District-Fillable-Application1.pdf","source":"https://manhattanfire.org/part-time-employment/part-time-ff-pm-or-ff-emt-b/","sourceName":"Manhattan FPD","fee":null,"checked":"2026-11-24"},
     {"id":"pt-crete","deptId":"crete","type":"part","status":"check","needs":null,"dept":"Crete Township FPD","title":"Paid-On-Call or Part-Time Firefighter/Paramedic","city":"Crete","lat":41.4445,"lng":-87.6315,"deadline":null,"deadlineNote":"The district posts an application, but no current opening or deadline.","pay":null,"payHr":null,"payNote":null,"reqs":["Illinois driver's license with Class B (minimum) endorsement","Copies of your Illinois firefighter, paramedic and CPR certifications, where applicable"],"applyTip":"Call the district to ask whether it's hiring before you apply.","apply":"https://cretetwpfire.com/careers/","source":"https://cretetwpfire.com/careers/","sourceName":"Crete Township FPD","fee":null,"checked":"2026-11-24"},
-    {"id":"pt-montgomery","runs":{"stations":2,"calls":{"2023":1248,"2024":1200,"2025":1262}},"type":"part","needs":["medic"],"needsNote":"Hiring part-time firefighter/paramedics and single-role paramedics","dept":"Montgomery & Countryside FPD","title":"Part-Time Firefighter/Paramedic or Paramedic","city":"Montgomery","lat":41.7276,"lng":-88.346,"deadline":null,"deadlineNote":"Open until filled.","pay":null,"payHr":24,"payNote":"$24.00/hour; $27.13/hour for weekend 24-hour shifts.","reqs":["Illinois paramedic license","See the posting flyers for full requirements"],"applyTip":"Apply in person at 198 S. Railroad St., Montgomery, or contact Chief Thomas Meyers at Chiefmeyers@montgomeryfire.org or (630) 897-0622.","apply":"https://www.theblueline.com/findAJob/view/39814","source":"https://www.theblueline.com/findAJob/view/39814","sourceName":"The Blue Line","fee":null,"checked":"2026-12-05","deptId":"a-montgomery-countryside"},
-    {"id":"pt-bensenville","runs":{"stations":2,"calls":{"2023":3625,"2024":3666,"2025":3502}},"type":"part","needs":["medic"],"dept":"Bensenville FPD","title":"Part-Time Firefighter/Paramedic or Single-Role Paramedic","city":"Bensenville","lat":41.948,"lng":-87.9405,"deadline":null,"deadlineNote":"Open until filled.","pay":null,"payHr":25,"payNote":"Starting at $25/hour depending on experience. 24-hour or 12-hour shifts.","reqs":["IDPH-licensed paramedic, able to test into the Good Samaritan EMS System","Age 21 or older","High school diploma or GED","Valid Illinois driver's license","CPAT and ladder climb preferred"],"applyTip":"Single-role paramedics who work 30 24-hour shifts can be sponsored to take the state fire academy exams. Part-timers earn preference points when testing for full-time.","apply":"https://form.jotform.com/70606707257155","source":"https://www.theblueline.com/findAJob/view/33298","sourceName":"The Blue Line","fee":null,"checked":"2026-12-05","deptId":"a-bensenville"},
-    {"id":"j-saukvillage","runs":{"stations":1,"calls":{"2023":2205,"2024":2385,"2025":2295}},"type":"full","needs":["emt","ffii","cpat"],"needsNote":"Paramedic preferred","dept":"Sauk Village Fire Department","title":"Firefighter/EMT-Basic or Firefighter/Paramedic","city":"Sauk Village","lat":41.4884,"lng":-87.5676,"deadline":"2026-12-09","deadlineNote":"Extended to Dec 9, 2026. Due by 4:00 PM in a sealed envelope to Resource Management Associates, Tinley Park. Mandatory orientation and written exam Dec 12, 2026.","pay":50000,"payNote":"$50,000 for an EMT-Basic or $65,000 for a paramedic (pending qualification).","reqs":["Illinois-licensed or nationally certified EMT-Basic at time of hire (paramedic preferred)","Basic Operations Firefighter/Firefighter II at time of hire","CPAT with ladder climb issued within 6 months at the conditional offer","Age 21 at hire; under 35 at the exam unless exempt","High school graduate or equivalent"],"apply":"https://www.theblueline.com/findAJob/view/40109","source":"https://www.theblueline.com/findAJob/view/40109","sourceName":"The Blue Line","fee":null,"checked":"2026-12-05","deptId":"a-sauk-village"},
-    {"id":"j-calumetcity","runs":{"stations":2,"calls":{"2023":9727,"2024":9666,"2025":10139}},"type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Calumet City Fire Department","title":"Firefighter/Paramedic","city":"Calumet City","lat":41.6156,"lng":-87.5295,"deadline":"2026-12-31","deadlineNote":"Apply through National Testing Network by Dec 31, 2026.","pay":81345,"payNote":"$95,366 after three years.","reqs":["Age 21 or older","U.S. citizen","High school diploma or GED","Valid driver's license","Vision correctable to 20/20"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2148","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2148","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","deptId":"a-calumet-city"},
-    {"id":"j-hoffmanestates","deptId":"a-hoffman-estates","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Hoffman Estates","title":"Firefighter/Paramedic","city":"Hoffman Estates","lat":42.043,"lng":-88.08,"deadline":"2026-12-15","deadlineNote":"Apply through National Testing Network.","pay":81521.24,"payHr":null,"payNote":"Rises to $124,153.43.","reqs":["Age 21 or older","U.S. citizen","High school diploma or GED","Valid driver's license","Vision correctable to 20/20"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/3471","source":"https://candidates.nationaltestingnetwork.com/#/jobs/3471","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-oakbrookterrace","deptId":"a-oakbrook-terrace","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Oakbrook Terrace","title":"Firefighter/Paramedic","city":"Oakbrook Terrace","lat":41.88,"lng":-87.978,"deadline":"2026-12-18","deadlineNote":"Apply through National Testing Network.","pay":76143,"payHr":null,"payNote":null,"reqs":["Age 18 or older","U.S. citizen","Fire academy certification required","Prior experience preferred","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2702","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2702","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-itasca","deptId":"a-itasca","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Itasca","title":"Firefighter/Paramedic","city":"Itasca","lat":41.972,"lng":-88.02,"deadline":"2026-12-07","deadlineNote":"Apply through National Testing Network.","pay":84316,"payHr":null,"payNote":"Rises to $114,149.","reqs":["Age 21 or older","U.S. citizen, permanent resident or DACA","Fire academy certification required","Vision correctable to 20/20","Prior experience preferred"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/3197","source":"https://candidates.nationaltestingnetwork.com/#/jobs/3197","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-frankfort","deptId":"frankfort","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Frankfort FPD","title":"Firefighter/Paramedic","city":"Frankfort","lat":41.497,"lng":-87.855,"deadline":"2027-01-08","deadlineNote":"Apply through National Testing Network.","pay":null,"payHr":null,"payNote":null,"reqs":["See the full posting on National Testing Network for requirements","Includes the National Testing Network Firefighter exam and PSSA"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/3214","source":"https://candidates.nationaltestingnetwork.com/#/jobs/3214","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-carpentersville","deptId":"a-carpentersville","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Carpentersville","title":"Firefighter/Paramedic","city":"Carpentersville","lat":42.123,"lng":-88.261,"deadline":"2026-12-18","deadlineNote":"Due by 4:00 PM. Apply through National Testing Network.","pay":75423,"payHr":null,"payNote":"Rises to $108,866.","reqs":["Age 21 or older","U.S. citizen, permanent resident or DACA","High school diploma or GED","Valid driver's license","Fire academy certification required","Vision correctable to 20/20"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/3007","source":"https://candidates.nationaltestingnetwork.com/#/jobs/3007","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-elburn","deptId":"a-elburn-countryside-fpd","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Elburn & Countryside FPD","title":"Firefighter/Paramedic","city":"Elburn","lat":41.882,"lng":-88.461,"deadline":"2026-12-21","deadlineNote":"Apply through National Testing Network.","pay":null,"payHr":null,"payNote":null,"reqs":["See the full posting on National Testing Network"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/394","source":"https://candidates.nationaltestingnetwork.com/#/jobs/394","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-marengo","deptId":"a-marengo","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Marengo","title":"Full-Time Firefighter/Paramedic","city":"Marengo","lat":42.244,"lng":-88.607,"deadline":"2026-12-15","deadlineNote":"Apply through National Testing Network.","pay":60000,"payHr":null,"payNote":null,"reqs":["Age 21 or older","U.S. citizen","Fire academy certification required","Vision correctable to 20/20","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2676","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2676","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-pingreegrove","deptId":"a-pingree-grove-countryside-fpd","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Pingree Grove & Countryside FPD","title":"Firefighter/Paramedic","city":"Pingree Grove","lat":42.081,"lng":-88.517,"deadline":"2026-12-18","deadlineNote":"Applications accepted Nov 16 to Dec 18, 2026, through National Testing Network.","pay":68514.56,"payHr":null,"payNote":"Rises to $91,225.48.","reqs":["Age 21 or older","U.S. citizen, permanent resident or DACA","High school diploma or GED","Fire academy certification required","Vision correctable to 20/20","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/3229","source":"https://candidates.nationaltestingnetwork.com/#/jobs/3229","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-riverforest","deptId":"a-river-forest","type":"full","needs":["medic","cpat"],"needsNote":"Paramedic license needed by date of hire","dept":"River Forest","title":"Firefighter/Paramedic","city":"River Forest","lat":41.895,"lng":-87.816,"deadline":null,"deadlineNote":"Ongoing eligibility testing. The posting lists an immediate opening.","pay":79328.75,"payHr":null,"payNote":"Plus $7,232.46 paramedic pay. Base rises to $118,597.73 at 7 years.","reqs":["Illinois paramedic license by date of hire","CPAT with ladder climb within 18 months of the written exam","Age 21 to under 35 at application","High school diploma or equivalent"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/1458","source":"https://www.theblueline.com/findAJob/view/39716","sourceName":"The Blue Line","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-countryclubhills","deptId":"a-country-club-hills","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Country Club Hills","title":"Firefighter/Paramedic","city":"Country Club Hills","lat":41.564,"lng":-87.725,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":74825,"payHr":null,"payNote":"Rises to $102,500.","reqs":["Age 21 or older","U.S. citizen","Fire academy certification required","Prior experience required","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/1801","source":"https://candidates.nationaltestingnetwork.com/#/jobs/1801","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-lakeforest","deptId":"a-lake-forest","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Lake Forest","title":"Firefighter/Paramedic","city":"Lake Forest","lat":42.237,"lng":-87.848,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":81316,"payHr":null,"payNote":"Rises to $117,600.","reqs":["Age 21 or older","High school diploma or GED"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2379","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2379","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-oakbrook","deptId":"a-oak-brook","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Oak Brook","title":"Firefighter/Paramedic","city":"Oak Brook","lat":41.837,"lng":-87.964,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":85610.46,"payHr":null,"payNote":null,"reqs":["Age 19 or older","U.S. citizen","Vision correctable to 20/20","High school diploma or GED"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/1482","source":"https://candidates.nationaltestingnetwork.com/#/jobs/1482","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-hazelcrest","deptId":"a-hazel-crest","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Hazel Crest","title":"Firefighter/Paramedic","city":"Hazel Crest","lat":41.574,"lng":-87.685,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":73966.61,"payHr":null,"payNote":null,"reqs":["Age 21 or older","Fire academy certification preferred","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2878","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2878","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-leyden","deptId":"a-leyden-twp-fpd","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Leyden Township FPD","title":"Firefighter/Paramedic","city":"Franklin Park area","lat":41.934,"lng":-87.873,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":73000,"payHr":null,"payNote":null,"reqs":["Age 21 or older","U.S. citizen","Vision correctable to 20/20","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2918","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2918","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-bartlett","deptId":"a-bartlett","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Bartlett","title":"Firefighter/Paramedic","city":"Bartlett","lat":41.979,"lng":-88.206,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":79496,"payHr":null,"payNote":null,"reqs":["Age 21 or older","U.S. citizen","High school diploma or GED","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2881","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2881","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-hanoverpark","deptId":"a-hanover-park","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Hanover Park","title":"Full-Time Firefighter/Paramedic","city":"Hanover Park","lat":41.999,"lng":-88.145,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":79243.48,"payHr":null,"payNote":null,"reqs":["Age 21 or older","Fire academy certification required","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/1894","source":"https://candidates.nationaltestingnetwork.com/#/jobs/1894","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"id":"j-forestpark","deptId":"a-forest-park","type":"full","needs":["medic","cpat"],"needsNote":"Paramedic license (or enrollment) needed","dept":"Forest Park","title":"Firefighter/Paramedic","city":"Forest Park","lat":41.874,"lng":-87.811,"deadline":null,"deadlineNote":"Rolling. Applications are reviewed monthly.","pay":68219.12,"payHr":null,"payNote":"Base pay; $105,030.82 by year 5. Contract in negotiation.","reqs":["Illinois paramedic license (or proof of paramedic enrollment) at conditional offer","CPAT with ladder climb within 12 months of application","Age 21 to under 34 at the written exam","$25 application fee"],"apply":"https://applytoserve.com/Application.aspx?ID=804","source":"https://www.theblueline.com/findAJob/view/39275","sourceName":"The Blue Line","fee":25,"checked":"2026-12-05"},
-    {"id":"j-barringtoncountryside","deptId":"a-barrington-countryside-fpd","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Barrington Countryside FPD","title":"Firefighter/Paramedic","city":"Barrington","lat":42.161,"lng":-88.138,"deadline":null,"deadlineNote":"No deadline posted. Call (224) 848-4800 to ask about applying.","pay":85000,"payHr":null,"payNote":"Five-step scale to $115,000.","reqs":["See the recruitment flyer on the posting"],"apply":"https://www.theblueline.com/findAJob/view/39750","source":"https://www.theblueline.com/findAJob/view/39750","sourceName":"The Blue Line","fee":null,"checked":"2026-12-05"},
+    {"id":"pt-bensenville","runs":{"stations":2,"calls":{"2023":3625,"2024":3666,"2025":3502}},"type":"part","needs":["medic"],"dept":"Bensenville FPD","title":"Part-Time Firefighter/Paramedic or Single-Role Paramedic","city":"Bensenville","lat":41.948,"lng":-87.9405,"deadline":null,"deadlineNote":"Open until filled.","pay":null,"payHr":25,"payNote":"Starting at $25/hour depending on experience. 24-hour or 12-hour shifts.","reqs":["IDPH-licensed paramedic, able to test into the Good Samaritan EMS System","Age 21 or older","High school diploma or GED","Valid Illinois driver's license","CPAT and ladder climb preferred"],"applyTip":"Single-role paramedics who work 30 24-hour shifts can be sponsored to take the state fire academy exams. Part-timers earn preference points when testing for full-time.","apply":"https://form.jotform.com/70606707257155","source":"https://www.theblueline.com/findAJob/view/33298","sourceName":"The Blue Line","fee":null,"checked":"2026-12-07","deptId":"a-bensenville"},
+    {"id":"j-saukvillage","runs":{"stations":1,"calls":{"2023":2205,"2024":2385,"2025":2295}},"type":"full","needs":["emt","ffii","cpat"],"needsNote":"Paramedic preferred","dept":"Sauk Village Fire Department","title":"Firefighter/EMT-Basic or Firefighter/Paramedic","city":"Sauk Village","lat":41.4884,"lng":-87.5676,"deadline":"2026-12-09","deadlineNote":"Extended to Dec 9, 2026. Due by 4:00 PM in a sealed envelope to Resource Management Associates, Tinley Park. Mandatory orientation and written exam Dec 12, 2026.","pay":50000,"payNote":"$50,000 for an EMT-Basic or $65,000 for a paramedic (pending qualification).","reqs":["Illinois-licensed or nationally certified EMT-Basic at time of hire (paramedic preferred)","Basic Operations Firefighter/Firefighter II at time of hire","CPAT with ladder climb issued within 6 months at the conditional offer","Age 21 at hire; under 35 at the exam unless exempt","High school graduate or equivalent"],"apply":"https://www.theblueline.com/findAJob/view/40109","source":"https://www.theblueline.com/findAJob/view/40109","sourceName":"The Blue Line","fee":null,"checked":"2026-12-07","deptId":"a-sauk-village"},
+    {"id":"j-calumetcity","runs":{"stations":2,"calls":{"2023":9727,"2024":9666,"2025":10139}},"type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Calumet City Fire Department","title":"Firefighter/Paramedic","city":"Calumet City","lat":41.6156,"lng":-87.5295,"deadline":"2026-12-31","deadlineNote":"Apply through National Testing Network by Dec 31, 2026.","pay":81345,"payNote":"$95,366 after three years.","reqs":["Age 21 or older","U.S. citizen","High school diploma or GED","Valid driver's license","Vision correctable to 20/20"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2148","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2148","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","deptId":"a-calumet-city"},
+    {"id":"j-hoffmanestates","deptId":"a-hoffman-estates","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Hoffman Estates","title":"Firefighter/Paramedic","city":"Hoffman Estates","lat":42.043,"lng":-88.08,"deadline":"2026-12-15","deadlineNote":"Apply through National Testing Network.","pay":81521.24,"payHr":null,"payNote":"Rises to $124,153.43.","reqs":["Age 21 or older","U.S. citizen","High school diploma or GED","Valid driver's license","Vision correctable to 20/20"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/3471","source":"https://candidates.nationaltestingnetwork.com/#/jobs/3471","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-oakbrookterrace","deptId":"a-oakbrook-terrace","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Oakbrook Terrace","title":"Firefighter/Paramedic","city":"Oakbrook Terrace","lat":41.88,"lng":-87.978,"deadline":"2026-12-18","deadlineNote":"Apply through National Testing Network.","pay":76143,"payHr":null,"payNote":null,"reqs":["Age 18 or older","U.S. citizen","Fire academy certification required","Prior experience preferred","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2702","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2702","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-mountprospect","deptId":"a-mount-prospect","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Mount Prospect","title":"Firefighter/Paramedic","city":"Mount Prospect","lat":42.062,"lng":-87.938,"deadline":null,"deadlineNote":"No deadline is listed. Apply through National Testing Network.","pay":89902.43,"payHr":null,"payNote":"Rises to $133,933.63. The posting lists three openings.","reqs":["High school diploma or GED","Valid driver's license","Includes the National Testing Network Firefighter exam and PSSA"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/3545","source":"https://candidates.nationaltestingnetwork.com/#/jobs/3545","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-frankfort","deptId":"frankfort","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Frankfort FPD","title":"Firefighter/Paramedic","city":"Frankfort","lat":41.497,"lng":-87.855,"deadline":"2027-01-08","deadlineNote":"Apply through National Testing Network.","pay":null,"payHr":null,"payNote":null,"reqs":["See the full posting on National Testing Network for requirements","Includes the National Testing Network Firefighter exam and PSSA"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/3214","source":"https://candidates.nationaltestingnetwork.com/#/jobs/3214","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-carpentersville","deptId":"a-carpentersville","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Carpentersville","title":"Firefighter/Paramedic","city":"Carpentersville","lat":42.123,"lng":-88.261,"deadline":"2026-12-18","deadlineNote":"Due by 4:00 PM. Apply through National Testing Network.","pay":75423,"payHr":null,"payNote":"Rises to $108,866.","reqs":["Age 21 or older","U.S. citizen, permanent resident or DACA","High school diploma or GED","Valid driver's license","Fire academy certification required","Vision correctable to 20/20"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/3007","source":"https://candidates.nationaltestingnetwork.com/#/jobs/3007","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-elburn","deptId":"a-elburn-countryside-fpd","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Elburn & Countryside FPD","title":"Firefighter/Paramedic","city":"Elburn","lat":41.882,"lng":-88.461,"deadline":"2026-12-21","deadlineNote":"Apply through National Testing Network.","pay":null,"payHr":null,"payNote":null,"reqs":["See the full posting on National Testing Network"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/394","source":"https://candidates.nationaltestingnetwork.com/#/jobs/394","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-marengo","deptId":"a-marengo","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Marengo","title":"Full-Time Firefighter/Paramedic","city":"Marengo","lat":42.244,"lng":-88.607,"deadline":"2026-12-15","deadlineNote":"Apply through National Testing Network.","pay":60000,"payHr":null,"payNote":null,"reqs":["Age 21 or older","U.S. citizen","Fire academy certification required","Vision correctable to 20/20","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2676","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2676","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-pingreegrove","deptId":"a-pingree-grove-countryside-fpd","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Pingree Grove & Countryside FPD","title":"Firefighter/Paramedic","city":"Pingree Grove","lat":42.081,"lng":-88.517,"deadline":"2026-12-18","deadlineNote":"Applications accepted Nov 16 to Dec 18, 2026, through National Testing Network.","pay":68514.56,"payHr":null,"payNote":"Rises to $91,225.48.","reqs":["Age 21 or older","U.S. citizen, permanent resident or DACA","High school diploma or GED","Fire academy certification required","Vision correctable to 20/20","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/3229","source":"https://candidates.nationaltestingnetwork.com/#/jobs/3229","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-riverforest","deptId":"a-river-forest","type":"full","needs":["medic","cpat"],"needsNote":"Paramedic license needed by date of hire","dept":"River Forest","title":"Firefighter/Paramedic","city":"River Forest","lat":41.895,"lng":-87.816,"deadline":null,"deadlineNote":"Ongoing eligibility testing. The posting lists an immediate opening.","pay":79328.75,"payHr":null,"payNote":"Plus $7,232.46 paramedic pay. Base rises to $118,597.73 at 7 years.","reqs":["Illinois paramedic license by date of hire","CPAT with ladder climb within 18 months of the written exam","Age 21 to under 35 at application","High school diploma or equivalent"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/1458","source":"https://www.theblueline.com/findAJob/view/39716","sourceName":"The Blue Line","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-countryclubhills","deptId":"a-country-club-hills","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Country Club Hills","title":"Firefighter/Paramedic","city":"Country Club Hills","lat":41.564,"lng":-87.725,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":74825,"payHr":null,"payNote":"Rises to $102,500.","reqs":["Age 21 or older","U.S. citizen","Fire academy certification required","Prior experience required","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/1801","source":"https://candidates.nationaltestingnetwork.com/#/jobs/1801","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-lakeforest","deptId":"a-lake-forest","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Lake Forest","title":"Firefighter/Paramedic","city":"Lake Forest","lat":42.237,"lng":-87.848,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":81316,"payHr":null,"payNote":"Rises to $117,600.","reqs":["Age 21 or older","High school diploma or GED"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2379","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2379","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-oakbrook","deptId":"a-oak-brook","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Oak Brook","title":"Firefighter/Paramedic","city":"Oak Brook","lat":41.837,"lng":-87.964,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":85610.46,"payHr":null,"payNote":null,"reqs":["Age 19 or older","U.S. citizen","Vision correctable to 20/20","High school diploma or GED"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/1482","source":"https://candidates.nationaltestingnetwork.com/#/jobs/1482","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-hazelcrest","deptId":"a-hazel-crest","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Hazel Crest","title":"Firefighter/Paramedic","city":"Hazel Crest","lat":41.574,"lng":-87.685,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":73966.61,"payHr":null,"payNote":null,"reqs":["Age 21 or older","Fire academy certification preferred","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2878","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2878","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-leyden","deptId":"a-leyden-twp-fpd","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Leyden Township FPD","title":"Firefighter/Paramedic","city":"Franklin Park area","lat":41.934,"lng":-87.873,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":73000,"payHr":null,"payNote":null,"reqs":["Age 21 or older","U.S. citizen","Vision correctable to 20/20","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2918","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2918","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-bartlett","deptId":"a-bartlett","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Bartlett","title":"Firefighter/Paramedic","city":"Bartlett","lat":41.979,"lng":-88.206,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":79496,"payHr":null,"payNote":null,"reqs":["Age 21 or older","U.S. citizen","High school diploma or GED","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2881","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2881","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-hanoverpark","deptId":"a-hanover-park","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Hanover Park","title":"Full-Time Firefighter/Paramedic","city":"Hanover Park","lat":41.999,"lng":-88.145,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":79243.48,"payHr":null,"payNote":null,"reqs":["Age 21 or older","Fire academy certification required","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/1894","source":"https://candidates.nationaltestingnetwork.com/#/jobs/1894","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"id":"j-forestpark","deptId":"a-forest-park","type":"full","needs":["medic","cpat"],"needsNote":"Paramedic license (or enrollment) needed","dept":"Forest Park","title":"Firefighter/Paramedic","city":"Forest Park","lat":41.874,"lng":-87.811,"deadline":null,"deadlineNote":"Rolling. Applications are reviewed monthly.","pay":68219.12,"payHr":null,"payNote":"Base pay; $105,030.82 by year 5. Contract in negotiation.","reqs":["Illinois paramedic license (or proof of paramedic enrollment) at conditional offer","CPAT with ladder climb within 12 months of application","Age 21 to under 34 at the written exam","$25 application fee"],"apply":"https://applytoserve.com/Application.aspx?ID=804","source":"https://www.theblueline.com/findAJob/view/39275","sourceName":"The Blue Line","fee":25,"checked":"2026-12-07"},
+    {"id":"j-barringtoncountryside","deptId":"a-barrington-countryside-fpd","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Barrington Countryside FPD","title":"Firefighter/Paramedic","city":"Barrington","lat":42.161,"lng":-88.138,"deadline":null,"deadlineNote":"No deadline posted. Call (224) 848-4800 to ask about applying.","pay":85000,"payHr":null,"payNote":"Five-step scale to $115,000.","reqs":["See the recruitment flyer on the posting"],"apply":"https://www.theblueline.com/findAJob/view/39750","source":"https://www.theblueline.com/findAJob/view/39750","sourceName":"The Blue Line","fee":null,"checked":"2026-12-07"},
     {"id":"j-brookfield","deptId":"a-brookfield","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Brookfield","title":"Firefighter/Paramedic","city":"Brookfield","lat":41.822,"lng":-87.849,"deadline":null,"deadlineNote":"Ongoing testing through Public Safety Testing. The test is free for paramedics.","pay":null,"payHr":null,"payNote":null,"reqs":["See the posting on Public Safety Testing"],"apply":"https://www.publicsafetytesting.com/career-path/positions/firefighter","source":"https://www.publicsafetytesting.com/career-path/positions/firefighter","sourceName":"Public Safety Testing","fee":null,"checked":"2026-12-05","applyTip":"Find Brookfield on the Public Safety Testing firefighter list."},
     {"id":"j-mortongrove","deptId":"a-morton-grove","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Morton Grove","title":"Entry-Level Firefighter/Paramedic","city":"Morton Grove","lat":42.043,"lng":-87.79,"deadline":null,"deadlineNote":"Ongoing testing through Public Safety Testing.","pay":null,"payHr":null,"payNote":null,"reqs":["See the posting on Public Safety Testing"],"apply":"https://www.publicsafetytesting.com/career-path/positions/firefighter","source":"https://www.publicsafetytesting.com/career-path/positions/firefighter","sourceName":"Public Safety Testing","fee":null,"checked":"2026-12-05","applyTip":"Find Morton Grove on the Public Safety Testing firefighter list."},
     {"id":"j-northbrook","deptId":"a-northbrook","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"Northbrook","title":"Firefighter/Paramedic","city":"Northbrook","lat":42.125,"lng":-87.847,"deadline":null,"deadlineNote":"Ongoing testing through Public Safety Testing.","pay":null,"payHr":null,"payNote":null,"reqs":["See the posting on Public Safety Testing"],"apply":"https://www.publicsafetytesting.com/career-path/positions/firefighter","source":"https://www.publicsafetytesting.com/career-path/positions/firefighter","sourceName":"Public Safety Testing","fee":null,"checked":"2026-12-05","applyTip":"Find Northbrook on the Public Safety Testing firefighter list."},
     {"id":"j-southholland","deptId":"a-south-holland","type":"full","needs":null,"needsNote":"Check the posting for license requirements","dept":"South Holland","title":"Firefighter/Paramedic","city":"South Holland","lat":41.598,"lng":-87.594,"deadline":null,"deadlineNote":"Ongoing testing. The agency pays the test fee.","pay":null,"payHr":null,"payNote":null,"reqs":["See the posting on Public Safety Testing"],"apply":"https://www.publicsafetytesting.com/career-path/positions/firefighter","source":"https://www.publicsafetytesting.com/career-path/positions/firefighter","sourceName":"Public Safety Testing","fee":0,"checked":"2026-12-05","applyTip":"Find South Holland on the Public Safety Testing firefighter list."},
-    {"id":"pt-hanoverpark","deptId":"a-hanover-park","type":"part","needs":null,"needsNote":"Check the posting for license requirements","dept":"Hanover Park","title":"Part-Time Firefighter/EMT","city":"Hanover Park","lat":41.999,"lng":-88.145,"deadline":"2026-12-31","deadlineNote":"Apply through National Testing Network.","pay":null,"payHr":22.84,"payNote":"$22.84–$25.32 an hour.","reqs":["Age 21 or older","High school diploma or GED","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/1782","source":"https://candidates.nationaltestingnetwork.com/#/jobs/1782","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list.","status":"open"},
-    {"id":"pt-longgrove","deptId":"a-long-grove","type":"part","needs":["medic"],"needsNote":"Paramedic role","dept":"Long Grove","title":"Part-Time Firefighter/Paramedic","city":"Long Grove","lat":42.217,"lng":-88.077,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":null,"payHr":22.66,"payNote":"$22.66–$28.35 an hour.","reqs":["Age 18 or older","High school diploma or GED","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2197","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2197","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list.","status":"open"},
-    {"id":"pt-robbins","deptId":"a-robbins","type":"part","needs":["emt"],"needsNote":"EMT-B role","dept":"Robbins","title":"Part-Time Firefighter/EMT-B","city":"Robbins","lat":41.642,"lng":-87.709,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":null,"payHr":null,"payNote":null,"reqs":["See the posting on National Testing Network"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2402","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2402","sourceName":"National Testing Network","fee":null,"checked":"2026-12-05","applyTip":"Search the job list for the department name if the link opens the main list.","status":"open"},
+    {"id":"pt-hanoverpark","deptId":"a-hanover-park","type":"part","needs":null,"needsNote":"Check the posting for license requirements","dept":"Hanover Park","title":"Part-Time Firefighter/EMT","city":"Hanover Park","lat":41.999,"lng":-88.145,"deadline":"2026-12-31","deadlineNote":"Apply through National Testing Network.","pay":null,"payHr":22.84,"payNote":"$22.84–$25.32 an hour.","reqs":["Age 21 or older","High school diploma or GED","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/1782","source":"https://candidates.nationaltestingnetwork.com/#/jobs/1782","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list.","status":"open"},
+    {"id":"pt-longgrove","deptId":"a-long-grove","type":"part","needs":["medic"],"needsNote":"Paramedic role","dept":"Long Grove","title":"Part-Time Firefighter/Paramedic","city":"Long Grove","lat":42.217,"lng":-88.077,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":null,"payHr":22.66,"payNote":"$22.66–$28.35 an hour.","reqs":["Age 18 or older","High school diploma or GED","Valid driver's license"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2197","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2197","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list.","status":"open"},
+    {"id":"pt-robbins","deptId":"a-robbins","type":"part","needs":["emt"],"needsNote":"EMT-B role","dept":"Robbins","title":"Part-Time Firefighter/EMT-B","city":"Robbins","lat":41.642,"lng":-87.709,"deadline":null,"deadlineNote":"Ongoing testing through National Testing Network.","pay":null,"payHr":null,"payNote":null,"reqs":["See the posting on National Testing Network"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/2402","source":"https://candidates.nationaltestingnetwork.com/#/jobs/2402","sourceName":"National Testing Network","fee":null,"checked":"2026-12-07","applyTip":"Search the job list for the department name if the link opens the main list.","status":"open"},
     {"type":"full","fee":null,"payHr":null,"checked":"2026-12-05","id":"j-addison","deptId":"a-addison","needs":["medic","cpat"],"needsNote":"Paramedic license needed by date of hire","dept":"Addison FPD","title":"Firefighter/Paramedic","city":"Addison","lat":41.934,"lng":-88.005,"deadline":"2027-01-11","deadlineNote":"Testing deadline. The district pays the test fee.","pay":90382.69,"payNote":"Starting salary as of June 1, 2026. Contract negotiations are ongoing.","reqs":["Illinois paramedic license at time of hire","CPAT with ladder climb within 12 months before hire","Age 21 to 35","U.S. citizen, lawful permanent resident or DACA recipient","High school diploma or GED","Valid driver's license"],"apply":"https://www.publicsafetytesting.com/career-path/positions/firefighter","source":"https://www.publicsafetytesting.com/career-path/positions/firefighter","sourceName":"Public Safety Testing","applyTip":"Find Addison on the Public Safety Testing firefighter list."},
-    {"type":"full","fee":null,"payHr":null,"checked":"2026-12-05","id":"j-buffalogrove","deptId":"a-buffalo-grove","needs":["emt","cpat"],"needsNote":"EMT-B or paramedic license needed at time of hire","dept":"Buffalo Grove","title":"Firefighter/Paramedic","city":"Buffalo Grove","lat":42.16,"lng":-87.964,"deadline":"2027-01-08","deadlineNote":"Applications are due Jan 8, 2027, by 5:00 PM. Then take the written exam through National Testing Network.","pay":80335.84,"payNote":"Rises to $130,971.36.","reqs":["EMT-B or EMT-P license at time of hire","CPAT and ladder climb within 12 months before the conditional offer","Age 21 at appointment and under 35 unless previously a full-time Illinois firefighter","U.S. citizen","High school diploma or equivalent","Valid Class B non-CDL driver's license or able to obtain one"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/3518","source":"https://www.theblueline.com/findAJob/view/40667","sourceName":"The Blue Line","applyTip":"Search the job list for the department name if the link opens the main list."},
-    {"type":"full","fee":null,"payHr":null,"checked":"2026-12-05","id":"j-palatine","deptId":"a-palatine","needs":["emt","cpat"],"needsNote":"EMT-B, EMT-I or paramedic license needed when you apply","dept":"Palatine","title":"Firefighter/Paramedic","city":"Palatine","lat":42.114,"lng":-88.043,"deadline":"2027-02-05","deadlineNote":"Take the National Testing Network written exam and send the village application and documents by Feb 5, 2027, at 4:00 PM.","pay":80920,"payNote":"Rises to $133,467.","reqs":["EMT-B, EMT-I or EMT-P license at time of application","CPAT and ladder climb within one year of the deadline","60 semester hours of college credit or equivalent OSFM training or experience","Age 21 to 35 by the deadline, except as provided by law","High school diploma or GED","Valid driver's license"],"apply":"https://www.palatine.il.us/876/Apply-to-Become-a-Firefighter","source":"https://www.theblueline.com/findAJob/view/40689","sourceName":"The Blue Line"},
-    {"type":"full","fee":null,"payHr":null,"checked":"2026-12-05","id":"j-highlandpark","deptId":"a-highland-park","needs":["emt","cpat"],"needsNote":"EMT-B license needed when you apply","dept":"Highland Park","title":"Firefighter/EMT or Firefighter/Paramedic","city":"Highland Park","lat":42.179,"lng":-87.806,"deadline":"2027-01-05","deadlineNote":"Applications are due Jan 5, 2027, at 8:00 AM. The written exam is Jan 19–20, 2027.","pay":90946.02,"payNote":"2027 pay: $90,946.02–$121,662.67 for Firefighter/EMT and $96,400.66–$127,927.50 for Firefighter/Paramedic.","reqs":["EMT-B license, with proof sent with the application","CPAT and ladder climb completed","Driver's license or state ID"],"apply":"https://www.cityhpil.com/careers","source":"https://www.theblueline.com/findAJob/view/40710","sourceName":"The Blue Line"}
+    {"type":"full","fee":null,"payHr":null,"checked":"2026-12-07","id":"j-buffalogrove","deptId":"a-buffalo-grove","needs":["emt","cpat"],"needsNote":"EMT-B or paramedic license needed at time of hire","dept":"Buffalo Grove","title":"Firefighter/Paramedic","city":"Buffalo Grove","lat":42.16,"lng":-87.964,"deadline":"2027-01-08","deadlineNote":"Applications are due Jan 8, 2027, by 5:00 PM. Then take the written exam through National Testing Network.","pay":80335.84,"payNote":"Rises to $130,971.36.","reqs":["EMT-B or EMT-P license at time of hire","CPAT and ladder climb within 12 months before the conditional offer","Age 21 at appointment and under 35 unless previously a full-time Illinois firefighter","U.S. citizen","High school diploma or equivalent","Valid Class B non-CDL driver's license or able to obtain one"],"apply":"https://candidates.nationaltestingnetwork.com/#/jobs/3518","source":"https://www.theblueline.com/findAJob/view/40667","sourceName":"The Blue Line","applyTip":"Search the job list for the department name if the link opens the main list."},
+    {"type":"full","fee":null,"payHr":null,"checked":"2026-12-07","id":"j-palatine","deptId":"a-palatine","needs":["emt","cpat"],"needsNote":"EMT-B, EMT-I or paramedic license needed when you apply","dept":"Palatine","title":"Firefighter/Paramedic","city":"Palatine","lat":42.114,"lng":-88.043,"deadline":"2027-02-05","deadlineNote":"Take the National Testing Network written exam and send the village application and documents by Feb 5, 2027, at 4:00 PM.","pay":80920,"payNote":"Rises to $133,467.","reqs":["EMT-B, EMT-I or EMT-P license at time of application","CPAT and ladder climb within one year of the deadline","60 semester hours of college credit or equivalent OSFM training or experience","Age 21 to 35 by the deadline, except as provided by law","High school diploma or GED","Valid driver's license"],"apply":"https://www.palatine.il.us/876/Apply-to-Become-a-Firefighter","source":"https://www.theblueline.com/findAJob/view/40689","sourceName":"The Blue Line"},
+    {"type":"full","fee":null,"payHr":null,"checked":"2026-12-07","id":"j-highlandpark","deptId":"a-highland-park","needs":["emt","cpat"],"needsNote":"EMT-B license needed when you apply","dept":"Highland Park","title":"Firefighter/EMT or Firefighter/Paramedic","city":"Highland Park","lat":42.179,"lng":-87.806,"deadline":"2027-01-05","deadlineNote":"Applications are due Jan 5, 2027, at 8:00 AM. The written exam is Jan 19–20, 2027.","pay":90946.02,"payNote":"2027 pay: $90,946.02–$121,662.67 for Firefighter/EMT and $96,400.66–$127,927.50 for Firefighter/Paramedic.","reqs":["EMT-B license, with proof sent with the application","CPAT and ladder climb completed","Driver's license or state ID"],"apply":"https://www.cityhpil.com/careers","source":"https://www.theblueline.com/findAJob/view/40710","sourceName":"The Blue Line"}
   ],
 
   /* Funding. for: emt | medic | fire. needs: college | fafsa | firefighter | workforce | hired */
@@ -1521,7 +1520,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700225&session=134037",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1061",
    "contact": "(815) 452-2422",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-482-eastdubuqu",
@@ -1551,7 +1550,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700890&session=134859",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=482",
    "contact": "(815) 747-6619",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1528-galesburg",
@@ -1581,7 +1580,7 @@ window.LADDER_DATA = {
      "e": "2026-12-08",
      "t": "Dec 8, 2026, 9 a.m.–1 p.m.",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701015&session=135060",
-     "seats": "21 seats left"
+     "seats": "20 seats left"
     },
     {
      "s": "2026-12-09",
@@ -1609,7 +1608,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701014&session=135059",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1528",
    "contact": "(309) 345-3756",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1650-champaign",
@@ -1653,7 +1652,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700063&session=132792",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1650",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1520-belleville",
@@ -1683,7 +1682,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700724&session=134626",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1520",
    "contact": "(618) 234-2236",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-476-belleville",
@@ -1705,14 +1704,14 @@ window.LADDER_DATA = {
      "s": "2026-12-07",
      "e": "2026-12-07",
      "t": "Dec 7, 2026, 7 p.m.–10 p.m.",
-     "seats": "18 seats left"
+     "seats": "17 seats left"
     }
    ],
    "note": null,
    "register": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=476",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=476",
    "contact": "(618) 234-7668",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1225-staunton",
@@ -1735,14 +1734,14 @@ window.LADDER_DATA = {
      "e": "2026-12-07",
      "t": "Dec 7, 2026, 6:30 p.m.–10 p.m.",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700191&session=133862",
-     "seats": "30 seats left"
+     "seats": "26 seats left"
     }
    ],
    "note": null,
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700191&session=133862",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1225",
    "contact": "(618) 780-4491",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-560-norriscity",
@@ -1765,14 +1764,14 @@ window.LADDER_DATA = {
      "e": "2026-12-12",
      "t": "Dec 12, 2026, 8 a.m.–noon",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700287&session=134126",
-     "seats": "6 seats left"
+     "seats": "2 seats left"
     }
    ],
    "note": null,
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700287&session=134126",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=560",
    "contact": "(618) 378-3927",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1609-mountzion",
@@ -1802,7 +1801,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700754&session=134658",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1609",
    "contact": "(217) 864-2081",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-22-crevecoeur",
@@ -1831,7 +1830,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700972&session=134947",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=22",
    "contact": "(309) 694-2521",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1439-rockford",
@@ -1861,7 +1860,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700207&session=133890",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1439",
    "contact": "(815) 332-5382",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1439-bloomingto",
@@ -1891,7 +1890,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700208&session=133892",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1439",
    "contact": "(309) 434-2500",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1439-swansea",
@@ -1921,7 +1920,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700209&session=133894",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1439",
    "contact": "(618) 234-3291",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-3-eureka",
@@ -1951,7 +1950,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700880&session=134846",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=3",
    "contact": "(309) 467-6181",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1061-westunion",
@@ -1981,7 +1980,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701024&session=135069",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1061",
    "contact": "(618) 279-3614",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-559-auburn",
@@ -2010,7 +2009,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700285&session=134124",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=559",
    "contact": "(217) 438-3223",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1353-breese",
@@ -2040,7 +2039,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700732&session=134634",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1353",
    "contact": "(618) 526-4721",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-723-huntley",
@@ -2063,28 +2062,28 @@ window.LADDER_DATA = {
      "e": "2026-12-14",
      "t": "Dec 14, 2026, 8 a.m.–noon",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700528&session=134374",
-     "seats": "40 seats left"
+     "seats": "38 seats left"
     },
     {
      "s": "2026-12-15",
      "e": "2026-12-15",
      "t": "Dec 15, 2026, 8 a.m.–noon",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700529&session=134375",
-     "seats": "39 seats left"
+     "seats": "36 seats left"
     },
     {
      "s": "2026-12-16",
      "e": "2026-12-16",
      "t": "Dec 16, 2026, 8 a.m.–noon",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700530&session=134376",
-     "seats": "37 seats left"
+     "seats": "36 seats left"
     }
    ],
    "note": null,
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700528&session=134374",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=723",
    "contact": "(847) 669-5066",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1348-golconda",
@@ -2114,7 +2113,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700969&session=134944",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1348",
    "contact": "(618) 949-3789",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-789-saintjacob",
@@ -2144,7 +2143,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700151&session=133765",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=789",
    "contact": "(618) 644-4636",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1541-calumetcit",
@@ -2186,7 +2185,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701039&session=135104",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1541",
    "contact": "(708) 891-8145",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-560-greenville",
@@ -2216,7 +2215,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700904&session=134876",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=560",
    "contact": "(618) 664-4265",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1609-springbay",
@@ -2239,14 +2238,14 @@ window.LADDER_DATA = {
      "e": "2027-01-09",
      "t": "Jan 9, 2027, 8 a.m.–4 p.m.",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701086&session=135171",
-     "seats": "30 seats left"
+     "seats": "27 seats left"
     }
    ],
    "note": null,
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701086&session=135171",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1609",
    "contact": "(309) 822-0152",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1604-rockford",
@@ -2276,7 +2275,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700984&session=134966",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1604",
    "contact": "(815) 332-5382",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1604-sherman",
@@ -2299,14 +2298,14 @@ window.LADDER_DATA = {
      "e": "2027-05-16",
      "t": "Jan 9–May 16, 2027 (11 parts)",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700986&session=134988",
-     "seats": "22 seats left"
+     "seats": "20 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700986&session=134988",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1604",
    "contact": "(319) 572-3289",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1604-swansea",
@@ -2329,14 +2328,14 @@ window.LADDER_DATA = {
      "e": "2027-05-16",
      "t": "Jan 9–May 16, 2027 (11 parts)",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700988&session=135010",
-     "seats": "13 seats left"
+     "seats": "14 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700988&session=135010",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1604",
    "contact": "(618) 234-3291",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1415-staunton",
@@ -2366,7 +2365,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701026&session=135071",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1415",
    "contact": "(618) 780-4491",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1528-zeigler",
@@ -2389,14 +2388,14 @@ window.LADDER_DATA = {
      "e": "2027-01-11",
      "t": "Jan 11, 2027, 6 p.m.–10 p.m.",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701053&session=135118",
-     "seats": "40 seats left"
+     "seats": "39 seats left"
     }
    ],
    "note": null,
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701053&session=135118",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1528",
    "contact": "(618) 596-6301",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-3-westchicag",
@@ -2432,7 +2431,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700838&session=134781",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=3",
    "contact": "(630) 231-2123",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1646-champaign-online",
@@ -2456,13 +2455,20 @@ window.LADDER_DATA = {
      "t": "Jan 16–Mar 5, 2027",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700847&session=134804",
      "seats": "100 seats left"
+    },
+    {
+     "s": "2027-07-31",
+     "e": "2027-09-17",
+     "t": "Jul 31–Sep 17, 2027",
+     "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800048&session=134807",
+     "seats": "100 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700847&session=134804",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1646",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1045-golconda",
@@ -2492,7 +2498,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700922&session=134896",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1045",
    "contact": "(618) 949-3789",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-4-westchicag",
@@ -2521,14 +2527,14 @@ window.LADDER_DATA = {
      "s": "2027-11-01",
      "e": "2027-11-05",
      "t": "Nov 1–5, 2027, 8 a.m.–5 p.m. daily",
-     "seats": "28 seats left"
+     "seats": "26 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN. Register by phone with the host department.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700839&session=134782",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=4",
    "contact": "(630) 231-2123",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1541-lockport",
@@ -2572,7 +2578,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701087&session=135172",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1541",
    "contact": "(815) 838-3287",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-326-roodhouse",
@@ -2595,14 +2601,14 @@ window.LADDER_DATA = {
      "e": "2027-01-21",
      "t": "Jan 21, 2027, 6 p.m.–10 p.m.",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701027&session=135072",
-     "seats": "30 seats left"
+     "seats": "29 seats left"
     }
    ],
    "note": null,
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701027&session=135072",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=326",
    "contact": "(217) 589-4141",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-917-lawrencevi",
@@ -2625,14 +2631,14 @@ window.LADDER_DATA = {
      "e": "2027-01-31",
      "t": "Jan 22–31, 2027 (2 parts)",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700758&session=134662",
-     "seats": "32 seats left"
+     "seats": "31 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700758&session=134662",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=917",
    "contact": "(618) 943-2828",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-3-gibsoncity",
@@ -2655,14 +2661,14 @@ window.LADDER_DATA = {
      "e": "2027-01-31",
      "t": "Jan 23–31, 2027 (2 parts)",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700759&session=134664",
-     "seats": "21 seats left"
+     "seats": "20 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700759&session=134664",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=3",
    "contact": "(217) 784-5533",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-560-alhambra",
@@ -2692,7 +2698,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701061&session=135139",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=560",
    "contact": "(618) 560-3553",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-4-lockport",
@@ -2715,14 +2721,14 @@ window.LADDER_DATA = {
      "e": "2027-01-29",
      "t": "Jan 25–29, 2027, 8 a.m.–5 p.m. daily",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701071&session=135153",
-     "seats": "22 seats left"
+     "seats": "21 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701071&session=135153",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=4",
    "contact": "(815) 838-5006",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1436-chicagohei",
@@ -2766,7 +2772,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701007&session=135052",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1436",
    "contact": "(309) 303-4579",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1650-marengo",
@@ -2789,14 +2795,14 @@ window.LADDER_DATA = {
      "e": "2027-02-05",
      "t": "Feb 1–5, 2027, 8 a.m.–5 p.m. daily",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700717&session=134616",
-     "seats": "22 seats left"
+     "seats": "19 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700717&session=134616",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1650",
    "contact": "(815) 568-8912",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-5-westchicag",
@@ -2826,7 +2832,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700840&session=134783",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=5",
    "contact": "(630) 231-2123",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1171-crystallak",
@@ -2856,7 +2862,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700527&session=134373",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1171",
    "contact": "(815) 356-3643",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1029-johnsburg",
@@ -2879,14 +2885,14 @@ window.LADDER_DATA = {
      "e": "2027-02-26",
      "t": "Feb 8–26, 2027 (3 parts)",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701085&session=135168",
-     "seats": "29 seats left"
+     "seats": "26 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701085&session=135168",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1029",
    "contact": "(815) 385-0075",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1090-addison",
@@ -2916,7 +2922,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700525&session=134371",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1090",
    "contact": "(630) 628-3100",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1393-staunton",
@@ -2945,7 +2951,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1393",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1393",
    "contact": "(618) 780-4491",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1702-champaign",
@@ -3010,7 +3016,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701035&session=135097",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1702",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1701-champaign",
@@ -3033,7 +3039,7 @@ window.LADDER_DATA = {
      "e": "2027-02-11",
      "t": "Feb 8–11, 2027, 8 a.m.–5 p.m. daily",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701032&session=135091",
-     "seats": "1 seat left"
+     "seats": "Full"
     },
     {
      "s": "2027-05-03",
@@ -3075,7 +3081,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701032&session=135091",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1701",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1603-champaign",
@@ -3098,14 +3104,14 @@ window.LADDER_DATA = {
      "e": "2027-04-09",
      "t": "Feb 15–Apr 9, 2027",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700742&session=134645",
-     "seats": "33 seats left"
+     "seats": "32 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700742&session=134645",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1603",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1438-champaign",
@@ -3135,7 +3141,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700845&session=134796",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1438",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-917-mountcarme",
@@ -3165,7 +3171,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700762&session=134668",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=917",
    "contact": "(618) 262-4311",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-538-bethany",
@@ -3195,7 +3201,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701042&session=135107",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=538",
    "contact": "(217) 665-3726",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-4-oregon",
@@ -3225,7 +3231,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700702&session=134597",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=4",
    "contact": "(815) 732-7214",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1650-maywood",
@@ -3255,7 +3261,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701048&session=135113",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1650",
    "contact": "(708) 681-8860",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1015-orlandpark",
@@ -3285,7 +3291,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700806&session=134721",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1015",
    "contact": "(708) 349-0074",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1436-cicero",
@@ -3329,7 +3335,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700872&session=134836",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1436",
    "contact": "(708) 268-0616",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-482-decatur",
@@ -3359,7 +3365,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701069&session=135149",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=482",
    "contact": "(217) 423-2912",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1607-champaign",
@@ -3403,7 +3409,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700836&session=134777",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1607",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-431-cedarville",
@@ -3433,7 +3439,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701074&session=135157",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=431",
    "contact": "(815) 291-9109",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1507-champaign",
@@ -3463,7 +3469,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700844&session=134795",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1507",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-149-plainfield",
@@ -3498,7 +3504,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700827&session=134760",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=149",
    "contact": "(815) 436-5335",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-148-plainfield",
@@ -3535,7 +3541,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700826&session=134759",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=148",
    "contact": "(815) 436-5335",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-538-freeport",
@@ -3558,14 +3564,14 @@ window.LADDER_DATA = {
      "e": "2027-03-07",
      "t": "Mar 5–7, 2027, 6 p.m.–7 p.m. daily",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701044&session=135109",
-     "seats": "Full"
+     "seats": "1 seat left"
     }
    ],
-   "note": "Full right now. Call to ask about a waitlist.",
+   "note": null,
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701044&session=135109",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=538",
    "contact": "(815) 235-8217",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1100-champaign",
@@ -3609,7 +3615,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700860&session=134820",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1100",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1003-orlandpark",
@@ -3632,14 +3638,14 @@ window.LADDER_DATA = {
      "e": "2027-03-12",
      "t": "Mar 8–12, 2027, 8 a.m.–5 p.m. daily",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700808&session=134724",
-     "seats": "13 seats left"
+     "seats": "10 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700808&session=134724",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1003",
    "contact": "(708) 349-0074",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-570-golconda",
@@ -3669,7 +3675,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700923&session=134897",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=570",
    "contact": "(618) 949-3789",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-539-freeport",
@@ -3692,14 +3698,14 @@ window.LADDER_DATA = {
      "e": "2027-03-14",
      "t": "Mar 13–14, 2027, 8 a.m.–5 p.m. daily",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701045&session=135110",
-     "seats": "Full"
+     "seats": "1 seat left"
     }
    ],
-   "note": "Full right now. Call to ask about a waitlist.",
+   "note": null,
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701045&session=135110",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=539",
    "contact": "(815) 235-8217",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-3-flossmoor",
@@ -3729,7 +3735,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700877&session=134841",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=3",
    "contact": "(708) 798-3885",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-691-champaign",
@@ -3773,7 +3779,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700814&session=134735",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=691",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-41-champaign",
@@ -3810,7 +3816,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700832&session=134770",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=41",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-592-pearlcity",
@@ -3840,7 +3846,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701080&session=135163",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=592",
    "contact": "(815) 443-2514",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1016-champaign",
@@ -3870,7 +3876,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700823&session=134748",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1016",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-559-polo",
@@ -3900,7 +3906,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701081&session=135164",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=559",
    "contact": "(815) 946-2153",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-238-champaign",
@@ -3937,7 +3943,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700834&session=134772",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=238",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1647-champaign-online",
@@ -3961,13 +3967,20 @@ window.LADDER_DATA = {
      "t": "Mar 20–May 7, 2027",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700848&session=134805",
      "seats": "100 seats left"
+    },
+    {
+     "s": "2027-10-02",
+     "e": "2027-11-19",
+     "t": "Oct 2–Nov 19, 2027",
+     "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800049&session=134808",
+     "seats": "100 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700848&session=134805",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1647",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-547-byron",
@@ -3990,14 +4003,14 @@ window.LADDER_DATA = {
      "e": "2027-03-21",
      "t": "Mar 20–21, 2027, 8 a.m.–4 p.m. daily",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701096&session=135181",
-     "seats": "24 seats left"
+     "seats": "20 seats left"
     }
    ],
    "note": null,
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701096&session=135181",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=547",
    "contact": "(815) 997-6838",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-539-bethany",
@@ -4027,7 +4040,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701043&session=135108",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=539",
    "contact": "(217) 665-3726",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-869-glenview",
@@ -4057,7 +4070,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700795&session=134706",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=869",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-871-glenview",
@@ -4087,7 +4100,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700794&session=134705",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=871",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-870-glenview",
@@ -4117,7 +4130,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700793&session=134704",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=870",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1015-champaign",
@@ -4147,7 +4160,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700819&session=134740",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1015",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1520-champaign",
@@ -4177,7 +4190,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700846&session=134797",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1520",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-538-springfiel",
@@ -4207,7 +4220,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701046&session=135111",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=538",
    "contact": "(217) 788-8430",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-539-springfiel",
@@ -4237,7 +4250,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701047&session=135112",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=539",
    "contact": "(217) 788-8430",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-4-flossmoor",
@@ -4267,7 +4280,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700878&session=134843",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=4",
    "contact": "(708) 798-3885",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-93-roxana",
@@ -4290,14 +4303,14 @@ window.LADDER_DATA = {
      "e": "2027-04-03",
      "t": "Apr 3, 2027, 9 a.m.–5 p.m.",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701083&session=135166",
-     "seats": "28 seats left"
+     "seats": "25 seats left"
     }
    ],
    "note": null,
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701083&session=135166",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=93",
    "contact": "(618) 254-8293",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1610-champaign",
@@ -4320,7 +4333,7 @@ window.LADDER_DATA = {
      "e": "2027-04-16",
      "t": "Apr 12–16, 2027, 8 a.m.–5 p.m. daily",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700811&session=134727",
-     "seats": "2 seats left"
+     "seats": "Full"
     },
     {
      "s": "2027-11-08",
@@ -4334,7 +4347,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700811&session=134727",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1610",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1317-elkgrovevi",
@@ -4357,14 +4370,14 @@ window.LADDER_DATA = {
      "e": "2027-04-13",
      "t": "Apr 12–13, 2027, 8 a.m.–5 p.m. daily",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700718&session=134617",
-     "seats": "26 seats left"
+     "seats": "24 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700718&session=134617",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1317",
    "contact": "(847) 734-8000",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1533-champaign",
@@ -4401,7 +4414,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700825&session=134756",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1533",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1520-mundelein",
@@ -4431,7 +4444,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701073&session=135156",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1520",
    "contact": "(847) 340-2443",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1016-frankfort",
@@ -4461,7 +4474,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700810&session=134726",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1016",
    "contact": "(708) 349-0074",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-692-rockford",
@@ -4491,7 +4504,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700908&session=134882",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=692",
    "contact": "(815) 332-5382",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-951-frankfort",
@@ -4521,7 +4534,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700892&session=134861",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=951",
    "contact": "(708) 349-0074",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1003-champaign",
@@ -4551,7 +4564,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700820&session=134743",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1003",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-133-champaign",
@@ -4581,14 +4594,14 @@ window.LADDER_DATA = {
      "e": "2027-09-10",
      "t": "Sep 8–10, 2027, 8 a.m.–5 p.m. daily",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800036&session=134768",
-     "seats": "24 seats left"
+     "seats": "23 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700830&session=134767",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=133",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1007-roxana",
@@ -4617,7 +4630,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1007",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1007",
    "contact": "(618) 254-8293",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-562-polo",
@@ -4647,7 +4660,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701082&session=135165",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=562",
    "contact": "(815) 946-2153",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-209-peoria",
@@ -4677,7 +4690,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202701084&session=135167",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=209",
    "contact": "(309) 697-4312",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-869-urbana",
@@ -4714,7 +4727,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700798&session=134709",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=869",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-871-urbana",
@@ -4751,7 +4764,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700797&session=134708",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=871",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-870-urbana",
@@ -4788,7 +4801,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700796&session=134707",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=870",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1673-elkgrovevi",
@@ -4818,7 +4831,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700719&session=134618",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1673",
    "contact": "(847) 734-8000",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1660-elgin",
@@ -4848,7 +4861,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700526&session=134372",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1660",
    "contact": "(847) 741-3151",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1648-champaign-online",
@@ -4871,14 +4884,20 @@ window.LADDER_DATA = {
      "e": "2027-06-11",
      "t": "May 8–Jun 11, 2027",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700849&session=134806",
-     "seats": "99 seats left"
+     "seats": "100 seats left"
+    },
+    {
+     "s": "2027-11-20",
+     "e": "2027-12-24",
+     "t": "Nov 20–Dec 24, 2027",
+     "seats": "100 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700849&session=134806",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1648",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-149-champaign",
@@ -4913,7 +4932,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700829&session=134762",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=149",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-148-champaign",
@@ -4950,7 +4969,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700828&session=134761",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=148",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1518-orlandpark",
@@ -4980,7 +4999,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700807&session=134722",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1518",
    "contact": "(708) 349-0074",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1017-wilmington",
@@ -5017,7 +5036,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700821&session=134746",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1017",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-3-canton",
@@ -5047,7 +5066,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700881&session=134848",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=3",
    "contact": "(309) 647-0040",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1515-wilmington",
@@ -5070,14 +5089,14 @@ window.LADDER_DATA = {
      "e": "2027-06-25",
      "t": "Jun 21–25, 2027, 8 a.m.–5 p.m. daily",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700809&session=134725",
-     "seats": "4 seats left"
+     "seats": "1 seat left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202700809&session=134725",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1515",
    "contact": "(708) 349-0074",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1029-champaign",
@@ -5107,7 +5126,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800044&session=134798",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1029",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1324-orlandpark",
@@ -5137,7 +5156,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800029&session=134755",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1324",
    "contact": "(708) 349-0074",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1610-orlandpark",
@@ -5167,7 +5186,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800031&session=134758",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1610",
    "contact": "(708) 349-0074",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-420-champaign",
@@ -5204,7 +5223,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800023&session=134744",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=420",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1518-utica",
@@ -5227,14 +5246,14 @@ window.LADDER_DATA = {
      "e": "2027-09-24",
      "t": "Sep 13–24, 2027 (2 parts)",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800022&session=134741",
-     "seats": "3 seats left"
+     "seats": "2 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800022&session=134741",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1518",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1029-frankfort",
@@ -5264,7 +5283,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800052&session=134823",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1029",
    "contact": "(815) 469-1700",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1509-champaign",
@@ -5287,14 +5306,14 @@ window.LADDER_DATA = {
      "e": "2027-10-01",
      "t": "Sep 20–Oct 1, 2027 (2 parts)",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800028&session=134753",
-     "seats": "27 seats left"
+     "seats": "26 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800028&session=134753",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1509",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1441-champaign",
@@ -5317,21 +5336,21 @@ window.LADDER_DATA = {
      "e": "2027-10-01",
      "t": "Sep 27–Oct 1, 2027, 8 a.m.–5 p.m. daily",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800025&session=134749",
-     "seats": "14 seats left"
+     "seats": "13 seats left"
     },
     {
      "s": "2027-10-18",
      "e": "2027-10-22",
      "t": "Oct 18–22, 2027, 8 a.m.–5 p.m. daily",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800026&session=134750",
-     "seats": "23 seats left"
+     "seats": "22 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800025&session=134749",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1441",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1515-marion",
@@ -5354,14 +5373,14 @@ window.LADDER_DATA = {
      "e": "2027-10-08",
      "t": "Oct 4–8, 2027, 8 a.m.–5 p.m. daily",
      "u": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800039&session=134776",
-     "seats": "14 seats left"
+     "seats": "12 seats left"
     }
    ],
    "note": "Online registration asks for your Fire Chief's PIN.",
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800039&session=134776",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1515",
    "contact": "(618) 997-5730",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1520-orlandpark",
@@ -5391,7 +5410,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800045&session=134801",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1520",
    "contact": "(708) 349-0074",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-951-champaign",
@@ -5421,7 +5440,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800043&session=134788",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=951",
    "contact": "(217) 333-3800",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1438-orlandpark",
@@ -5451,7 +5470,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800046&session=134802",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1438",
    "contact": "(708) 349-0074",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   },
   {
    "id": "ifsi-1507-orlandpark",
@@ -5481,7 +5500,7 @@ window.LADDER_DATA = {
    "register": "https://www.fsi.illinois.edu/content/courses/register/step1.cfm?activity=202800047&session=134803",
    "page": "https://www.fsi.illinois.edu/content/courses/programs/description.cfm?course_id=1507",
    "contact": "(708) 349-0074",
-   "checked": "2026-12-05"
+   "checked": "2026-12-07"
   }
  ],
  "categories": {
