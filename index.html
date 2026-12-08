@@ -1375,7 +1375,7 @@ const QOPTS = {
   pay: [["pay","I Can Pay"],["aid","I'll Need Help Paying"]],
   age: [["u13","Under 13"],["u18","13 to 17"],["18-20","18 to 20"],["21-34","21 to 34"],["35+","35 or Older"],["na","Prefer Not to Say"]],
   veteran: [["yes","Yes"],["no","No"],["na","Prefer Not to Say"]],
-  focus: [["engineer","Engineer or Driver"],["officer","Lieutenant or Captain"],["medic","Paramedic"],["unsure","Not Sure Yet"]]
+  focus: [["engineer","Engineer or Driver"],["officer","Lieutenant or Captain"],["medic","Paramedic"],["ce","Continuing Education Classes"],["unsure","Not Sure Yet"]]
 };
 let QA = {focus:[]}, qzI = 0;
 $$("#prof-form .opts").forEach(el => { const q = el.dataset.q;
@@ -1634,7 +1634,7 @@ function buildPath(p){
     // Anyone without a paramedic license gets the paramedic step right after continuing education, before Engineer/Driver.
     if(!c.has("medic")) steps.push({id:"medic", t:"Earn Your Paramedic License", why:"Most departments here hire Firefighter/Paramedics and pay more for it, and it's often needed for promotion. Many departments sponsor paramedic school for their firefighters, so ask your training officer before you pay.", items:pathPrograms("medic", p)});
     const order = promo.filter(f => picks.includes(f));
-    if(p.stage === "career" && !order.some(f => promo.includes(f)))
+    if(p.stage === "career" && !order.some(f => promo.includes(f)) && !(picks.length === 1 && picks[0] === "ce"))
       steps.push({id:"promo", ce:"officer", t:"Get Ready for Promotion", why:"Promotional exams for Engineer, Lieutenant, and Captain usually require years of service plus OSFM certifications such as Fire Apparatus Engineer, Company Fire Officer, and Fire Service Instructor I. The CE you take counts toward them, so check your department's requirements and plan your courses around them.", items:pathCE(CE_FOCUS.officer), go:"ce"});
     order.forEach(f => {
       const F = CE_FOCUS[f]; if(F) steps.push({id:"ce-"+f, ce:f, t:F.t, why:`OSFM certifications to aim for: ${F.certs}. Most OSFM certifications need recertification every 4 years.`, items:pathCE(F), go:"ce"});
