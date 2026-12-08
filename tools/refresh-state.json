@@ -38,6 +38,17 @@
       ],
       "pending": [],
       "note": "Weekly run only (monthly not due until Dec 15). Jobs: +Addison, +Buffalo Grove, +Palatine, +Highland Park; removed New Lenox, Wood Dale, Bensenville full-time (closed). Deadlines extended: Calumet City, Oakbrook Terrace, Sauk Village. IFSI: 122 classes (171 sessions)."
+    },
+    {
+      "date": "2026-12-07",
+      "done": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "pending": [],
+      "note": "Weekly run only (monthly not due until Dec 15). Jobs: +Mount Prospect (NTN, no deadline); removed Itasca (closed Dec 7) and Montgomery part-time (Blue Line ad expired). Public Safety Testing would not load, so its rows were kept unverified. Programs and CPAT spot-checked (unchanged). IFSI: 122 classes (174 sessions)."
     }
   ]
 }
