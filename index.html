@@ -1591,9 +1591,13 @@ function applyProfile(){
 function renderHello(){
   const h = $("#hello");
   if(!profile){ h.hidden = true; return }
-  const n = myJobs().filter(j => missingFor(j) && !missingFor(j).length).length;
+  const hired = profile.rung >= 6 || profile.stage === "probation" || profile.stage === "career";
+  // Already hired: point to upcoming continuing education instead of jobs
+  const n = hired ? (D.ce ? D.ce.courses : []).filter(c => { const nx = nextSession(c); return nx && daysTo(nx.s) >= 0 && inRange(miles(c.lat,c.lng)) }).length
+                  : myJobs().filter(j => missingFor(j) && !missingFor(j).length).length;
+  const line = !n ? "" : hired ? ` ${n} continuing education course${n===1?" is":"s are"} coming up near you.` : ` ${n} open job${n===1?"":"s"} match${n===1?"es":""} your certifications.`;
   h.hidden = false;
-  h.innerHTML = `<span>Welcome back, <b>${esc(profile.name)}</b>.${n ? ` ${n} open job${n===1?"":"s"} match${n===1?"es":""} your certifications.` : ""}</span><button type="button" class="btn btn-red btn-sm" id="hello-go">${profile.stage ? "Continue My Roadmap" : "Open My Dashboard"}</button>`;
+  h.innerHTML = `<span>Welcome back, <b>${esc(profile.name)}</b>.${line}</span><button type="button" class="btn btn-red btn-sm" id="hello-go">${profile.stage ? "Continue My Roadmap" : "Open My Dashboard"}</button>`;
   $("#hello-go").onclick = () => { showTab(profile.stage ? "roadmap" : "dash"); goTo($("#tools")) };
 }
 function myJobs(){ return liveJobs().map(j => ({...j, mi: miles(j.lat,j.lng)})).filter(j => inRange(j.mi)) }
