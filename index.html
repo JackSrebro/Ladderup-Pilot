@@ -456,6 +456,11 @@ dialog.auth::backdrop{background:rgba(8,12,18,.55)}
 .dash-who{display:grid;gap:3px;min-width:0;flex:1 1 260px}
 .dash-who h3{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(28px,3.4vw,38px);line-height:.95}
 .dash-who p{font-size:14px;color:var(--ink-2)}
+.dash-btns{display:flex;flex-wrap:wrap;gap:8px}
+.d-custom{margin-bottom:20px;display:grid;gap:10px}
+.d-custom-sub{font-size:14px;color:var(--ink-2);margin:0}
+.d-custom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 16px}
+.d-custom-grid .check input:checked + span{color:var(--ink);text-decoration:none}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;margin-bottom:24px}
 .kpi{padding:14px 16px;display:grid;gap:4px;align-content:start;border-left:1px solid var(--line);min-width:0}
 .kpi:first-child{border-left:0}
@@ -1249,7 +1254,8 @@ const RUNGS = [
   store.set("ladderVer", 2);
 })();
 let rmCur = store.get("rung", 1), rmDone = store.get("rmDone", {});
-const DASH_JOBS = 3; let dashJobsOpen = false;   // dashboard Jobs for You: first 3, the rest behind a button
+const DASH_JOBS = 3; let dashJobsOpen = false;
+let dashPref = store.get("dashCards", {}), dashCustomOpen = false;   // Customize Dashboard: cards the person turned on or off (anything not listed follows their situation)   // dashboard Jobs for You: first 3, the rest behind a button
 /* Ladder steps the person's licenses and certifications already cover are checked off automatically.
    Rung n, step k (0-based) -> true when what they hold finishes it. */
 function autoDone(n, k){
@@ -1985,6 +1991,8 @@ function syncPathCert(key, on){
   $$("[data-cert]").forEach(cb => cb.checked = profile.certs.includes(cb.dataset.cert));
   renderJobs();
 }
+const DCARDS = [["stats","Quick Stats"],["path","Your Recommended Path"],["steps","Your Next Steps"],["deadlines","Upcoming Deadlines"],["jobs","Jobs for You"],
+  ["training","Classes for Your Next Step"],["cpat","CPAT Test Sites"],["certs","Your Certifications"],["funding","Funding for You"],["ce","Continuing Education"],["saved","Saved"]];
 function renderDash(){
   const el = $("#dash");
   renderRmPath();
@@ -2015,47 +2023,65 @@ function renderDash(){
   const oc = origin();
   const radiusTxt = +profile.radius && oc ? `within ${profile.radius} miles of ${oc[2]}` : "at any distance";
   const typeName = {emt:"EMT Classes", medic:"Paramedic Programs", academy:"Fire Academies"};
+  // What fits their situation; dashPref (Customize Dashboard) overrides it card by card
+  const AUTO = {stats:true, path:true, steps:true, deadlines: dl.length > 0, jobs: !hired, training: !!t,
+    cpat: !profile.certs.includes("cpat") && profile.rung >= 3 && profile.rung <= 5 && CP.sites.length > 0,
+    certs:true, funding: !!t, ce: hired, saved:true};
+  const on = k => (k in dashPref) ? !!dashPref[k] : AUTO[k];
+  const custom = `<div class="dcard d-custom" id="d-custom-panel"${dashCustomOpen ? "" : " hidden"}>
+      <div class="dcard-h"><h4>Customize Your Dashboard</h4><button type="button" class="linkish" id="d-custom-reset">Reset to Recommended</button></div>
+      <p class="d-custom-sub">Pick what shows up. We start you with what fits your situation.</p>
+      <div class="d-custom-grid">${DCARDS.map(([k,label]) => `<label class="check"><input type="checkbox" data-dcard="${k}" ${on(k)?"checked":""}><span>${label}</span></label>`).join("")}</div>
+      <button type="button" class="btn btn-red btn-sm" id="d-custom-done" style="justify-self:start">Done</button>
+    </div>`;
   el.innerHTML = `
     <div class="dash-head">
       <div class="avatar" aria-hidden="true">${esc(profile.name[0].toUpperCase())}</div>
       <div class="dash-who"><h3>${esc(profile.name)}'s Climb</h3>
         <p>${GOAL[profile.goal]} · ${esc(o?o[2]+" "+profile.zip:profile.zip)} · Rung ${profile.rung}: ${esc(r.t)}</p>
         <p>${profile.certs.length ? "Has: "+profile.certs.map(c=>CERT[c]).join(", ") : "No licenses or certifications yet"}</p></div>
-      <button type="button" class="btn btn-quiet btn-sm" id="d-edit">Edit profile</button>
+      <div class="dash-btns"><button type="button" class="btn btn-quiet btn-sm" id="d-custom" aria-expanded="${dashCustomOpen}" aria-controls="d-custom-panel">Customize Dashboard</button><button type="button" class="btn btn-quiet btn-sm" id="d-edit">Edit profile</button></div>
     </div>
-    <div class="kpis">
+    ${custom}
+    ${on("stats") ? `<div class="kpis">
       <div class="kpi"><b>${profile.rung}<span style="font-size:18px;color:var(--ink-3)"> / ${RUNGS.length}</span></b><small>${esc(r.t)}</small></div>
       <div class="kpi"><b>${steps.filter(s=>s.done).length} / ${steps.length}</b><small>Steps done on this rung</small></div>
       ${hired ? `<div class="kpi"><b>${ceAll.length}</b><small>Continuing education courses coming up near you</small></div>` : `<div class="kpi"><b style="color:var(--red-ink)">${ready.length}</b><small>Open jobs you meet the listed requirements for</small></div>`}
       <div class="kpi"><b>${dl.length ? (daysTo(dl[0].d)===0?"Today":daysTo(dl[0].d)+" days") : "None"}</b><small>${dl.length ? "Until the "+esc(dl[0].t) : "No dated deadlines coming up"}</small></div>
-    </div>
-    ${renderPathPeek()}
+    </div>` : ""}
+    ${on("path") ? renderPathPeek() : ""}
     <div class="dash-cols">
-      <div class="dcard"><div class="dcard-h"><h4>Your Next Steps</h4><button type="button" class="linkish" data-go2="roadmap">Open roadmap</button></div>
+      ${on("steps") ? `<div class="dcard"><div class="dcard-h"><h4>Your Next Steps</h4><button type="button" class="linkish" data-go2="roadmap">Open roadmap</button></div>
         <ul class="checks" style="margin-top:0">${steps.map((s,k)=>`<li><label class="check"><input type="checkbox" data-dstep="${profile.rung}-${k}" ${s.done?"checked":""} ${s.auto?"disabled":""}><span>${esc(s.s)}</span></label>${s.done?"":cpatStepLink(s.s)}</li>`).join("")}</ul>
-        ${steps.every(s=>s.done) && profile.rung<RUNGS.length ? `<button type="button" class="btn btn-red btn-sm" id="d-next" style="justify-self:start">Move up to rung ${profile.rung+1}</button>` : ""}</div>
-      ${dl.length ? `<div class="dcard"><div class="dcard-h"><h4>Upcoming Deadlines</h4></div>
+        ${steps.every(s=>s.done) && profile.rung<RUNGS.length ? `<button type="button" class="btn btn-red btn-sm" id="d-next" style="justify-self:start">Move up to rung ${profile.rung+1}</button>` : ""}</div>` : ""}
+      ${on("deadlines") ? `<div class="dcard"><div class="dcard-h"><h4>Upcoming Deadlines</h4></div>
         ${dl.length ? `<ul class="mini">${dl.map(x=>`<li><div><p class="t">${esc(x.t)}</p><p class="m">${fmtDate(x.d)}</p></div><div class="r"><span class="chip ${daysTo(x.d)<=14?"chip-red":"chip-warn"}">${daysTo(x.d)} days</span>${x.go?`<button type="button" class="linkish" data-go2="${x.go}">Open</button>`:`<a class="linkish" href="${esc(x.url)}" target="_blank" rel="noopener">Open</a>`}</div></li>`).join("")}</ul>` : `<p class="dempty">Nothing with a date in your area right now.</p>`}</div>` : ""}
-      ${!hired ? `<div class="dcard wide"><div class="dcard-h"><h4>Jobs for You</h4><span class="hint">${jobs.length} open ${radiusTxt}</span></div>
+      ${on("jobs") ? `<div class="dcard wide"><div class="dcard-h"><h4>Jobs for You</h4><span class="hint">${jobs.length} open ${radiusTxt}</span></div>
         ${jobs.length ? `<ul class="mini" id="d-jobs">${jobs.map((j,ji)=>{ const m = missingFor(j);
           return `<li${ji >= DASH_JOBS && !dashJobsOpen ? " hidden" : ""}><div><p class="t">${esc(j.title)} · ${esc(j.dept)}</p><p class="m">${isPart(j)?`<span class="chip chip-type-pt">Part-Time</span> `:""}${j.deadline?`Due ${fmtDate(j.deadline)}`:esc((j.deadlineNote||"").replace(/\.$/,""))}${j.pay?` · <span class="money">${fmt$(j.pay)}</span> starting pay`:j.payHr?` · <span class="money">$${j.payHr}/hr</span>`:""}${distTxt(j.mi)}${m===null?`<span class="chip">Check requirements</span>`:m.length?`<span class="chip chip-warn">You need: ${m.map(c=>CERT[c]).join(", ")}</span>`:`<span class="chip chip-good">You meet the listed requirements</span>`}</p>${j.needsNote&&m&&m.length?`<p class="m">${esc(j.needsNote)}</p>`:""}</div>
           <div class="r"><a class="btn btn-red btn-sm" href="${esc(j.apply)}" target="_blank" rel="noopener">Apply</a></div></li>` }).join("")}</ul>${jobs.length > DASH_JOBS ? `<button type="button" class="btn btn-line btn-sm dash-more" id="d-jobs-more" aria-expanded="${dashJobsOpen}" aria-controls="d-jobs">${dashJobsOpen ? "Show fewer jobs" : `Show all ${jobs.length} jobs`}</button>` : ""}` : `<p class="dempty">No open postings ${radiusTxt}. Try a wider distance in your profile, or check the Departments tab for upcoming testing.</p>`}</div>` : ""}
-      ${t ? `<div class="dcard"><div class="dcard-h"><h4>${t ? typeName[t]+" for Your Next Step" : "Training"}</h4>${t?`<button type="button" class="linkish" data-go2="classes">See all</button>`:""}</div>
+      ${on("training") ? `<div class="dcard"><div class="dcard-h"><h4>${t ? typeName[t]+" for Your Next Step" : "Training"}</h4>${t?`<button type="button" class="linkish" data-go2="classes">See all</button>`:""}</div>
         ${t ? `<ul class="mini">${classes.map(p=>`<li><div><p class="t">${esc(p.name)}</p><p class="m">${esc(p.provider)}${distTxt(p.mi)}${p.status==="full"?'<span class="chip chip-red">Full</span>':""}${p.status==="check"?'<span class="chip chip-warn">Not yet verified</span>':""}${p.sponsor==="open"?'<span class="chip chip-good">Open to anyone</span>':""}</p></div><div class="r">${p.cost!=null?`<span class="money">${fmt$(p.cost)}</span>`:""}${p.apply?`<a class="btn btn-red btn-sm" href="${esc(p.apply)}" target="_blank" rel="noopener">Apply</a>`:`<a class="linkish" href="${esc(p.url)}" target="_blank" rel="noopener">Details</a>`}</div></li>`).join("")}</ul>` : `<p class="dempty">You have the licenses your goal needs. Look at Advanced Training and promotion prep on your roadmap.</p>`}</div>` : ""}
-      ${(!profile.certs.includes("cpat") && profile.rung >= 3 && profile.rung <= 5 && CP.sites.length) ? `<div class="dcard"><div class="dcard-h"><h4>CPAT Test Sites Near You</h4><button type="button" class="linkish" data-cpat>See all</button></div>
+      ${on("cpat") ? `<div class="dcard"><div class="dcard-h"><h4>CPAT Test Sites Near You</h4><button type="button" class="linkish" data-cpat>See all</button></div>
         <ul class="mini">${cpatSites().sort((a,b)=>(a.mi??1e9)-(b.mi??1e9)).slice(0,3).map(c=>`<li><div><p class="t">${esc(c.name)}</p><p class="m">${c.nx?`Next: ${fmtDate(c.nx.d)}`:"Dates on the booking page"}${c.cost!=null?` · <span class="money">${fmt$(c.cost)}</span>`:""}${distTxt(c.mi)}</p></div><div class="r"><a class="btn btn-red btn-sm" href="${esc(c.register)}" target="_blank" rel="noopener">Register</a></div></li>`).join("")}</ul></div>` : ""}
-      <div class="dcard"><div class="dcard-h"><h4>Your Certifications</h4><button type="button" class="linkish" data-go2="certs">${certList.length?"Manage":"Add"}</button></div>
-        ${certList.length ? `<ul class="mini">${certsSorted().slice(0,4).map(c=>`<li><div><p class="t">${esc(c.name)}</p><p class="m">${c.exp?(daysTo(c.exp)<0?(certType(c.type).osfm?"Not current since ":"Expired "):(certType(c.type).osfm?"Current until ":"Expires "))+fmtDate(c.exp):certType(c.type).edu?(c.issued?"Graduated "+fmtDate(c.issued):"Completed"):"No expiration date"}</p></div><div class="r">${certChip(c)}</div></li>`).join("")}</ul>` : `<p class="dempty">Add your licenses, cards, and degrees to keep track of them in one place.</p>`}</div>
-      ${t ? `<div class="dcard"><div class="dcard-h"><h4>Funding for You</h4><button type="button" class="linkish" data-go2="funding">Match more</button></div>
+      ${on("certs") ? `<div class="dcard"><div class="dcard-h"><h4>Your Certifications</h4><button type="button" class="linkish" data-go2="certs">${certList.length?"Manage":"Add"}</button></div>
+        ${certList.length ? `<ul class="mini">${certsSorted().slice(0,4).map(c=>`<li><div><p class="t">${esc(c.name)}</p><p class="m">${c.exp?(daysTo(c.exp)<0?(certType(c.type).osfm?"Not current since ":"Expired "):(certType(c.type).osfm?"Current until ":"Expires "))+fmtDate(c.exp):certType(c.type).edu?(c.issued?"Graduated "+fmtDate(c.issued):"Completed"):"No expiration date"}</p></div><div class="r">${certChip(c)}</div></li>`).join("")}</ul>` : `<p class="dempty">Add your licenses, cards, and degrees to keep track of them in one place.</p>`}</div>` : ""}
+      ${on("funding") ? `<div class="dcard"><div class="dcard-h"><h4>Funding for You</h4><button type="button" class="linkish" data-go2="funding">Match more</button></div>
         <ul class="mini">${funds.map(f=>`<li><div><p class="t">${esc(f.name)}</p><p class="m">${esc(f.amount)}</p></div><div class="r"><a class="linkish" href="${esc(f.url)}" target="_blank" rel="noopener">Details</a></div></li>`).join("")}</ul></div>` : ""}
-      ${hired ? `<div class="dcard wide"><div class="dcard-h"><h4>Continuing Education Near You</h4><button type="button" class="linkish" data-go2="ce">See all courses</button></div>
+      ${on("ce") ? `<div class="dcard wide"><div class="dcard-h"><h4>Continuing Education Near You</h4><button type="button" class="linkish" data-go2="ce">See all courses</button></div>
         ${ceNext.length ? `<ul class="mini">${ceNext.map(c=>`<li><div><p class="t">${esc(c.name)}</p><p class="m">${esc(c.nx.t)} · ${esc(c.provider)}${distTxt(c.mi)}</p></div><div class="r">${c.cost!=null?`<span class="money">${fmt$(c.cost)}</span>`:""}<a class="btn btn-red btn-sm" href="${esc(c.register)}" target="_blank" rel="noopener">Register</a></div></li>`).join("")}</ul>` : `<p class="dempty">No dated courses within your travel distance. Try a wider distance in your profile.</p>`}</div>` : ""}
-      <div class="dcard wide"><div class="dcard-h"><h4>Saved</h4></div>
-        ${savedRows.length ? `<ul class="mini">${savedRows.map(x=>`<li><div><p class="t">${esc(x.t)}</p><p class="m">${esc(x.k)}</p></div><div class="r"><a class="linkish" href="${esc(x.url)}" target="_blank" rel="noopener">Open</a><button type="button" class="save" data-save="${esc(x.id)}" aria-pressed="true">${STAR}<span>Remove</span></button></div></li>`).join("")}</ul>` : `<p class="dempty">Tap Save on any class or job and it shows up here.</p>`}</div>
+      ${on("saved") ? `<div class="dcard wide"><div class="dcard-h"><h4>Saved</h4></div>
+        ${savedRows.length ? `<ul class="mini">${savedRows.map(x=>`<li><div><p class="t">${esc(x.t)}</p><p class="m">${esc(x.k)}</p></div><div class="r"><a class="linkish" href="${esc(x.url)}" target="_blank" rel="noopener">Open</a><button type="button" class="save" data-save="${esc(x.id)}" aria-pressed="true">${STAR}<span>Remove</span></button></div></li>`).join("")}</ul>` : `<p class="dempty">Tap Save on any class or job and it shows up here.</p>`}</div>` : ""}
     </div>
     <p class="fine"><span id="acct-note">${(window.LU && window.LU.acctNote) ? window.LU.acctNote() : "Your profile is saved in this browser on this device only. Clearing your browser data removes it."}</span> <button type="button" class="linkish" id="d-reset">Start over</button></p>
     <p class="err" id="d-confirm" hidden>Erase your profile, roadmap progress, saved items, and certifications from this browser? <button type="button" class="linkish" id="d-yes">Yes, erase</button> · <button type="button" class="linkish" id="d-no">Keep them</button></p>`;
   $("#d-edit").onclick = openProfileForm;
+  $("#d-custom").onclick = () => { dashCustomOpen = !dashCustomOpen; renderDash(); const f = dashCustomOpen ? $("#d-custom-panel input") : $("#d-custom"); if(f) f.focus({preventScroll:true}) };
+  $("#d-custom-done").onclick = () => { dashCustomOpen = false; renderDash(); $("#d-custom").focus({preventScroll:true}) };
+  $("#d-custom-reset").onclick = () => { dashPref = {}; store.set("dashCards", dashPref); renderDash(); $("#d-custom-reset").focus({preventScroll:true}) };
+  el.querySelectorAll("[data-dcard]").forEach(c => c.onchange = () => { const k = c.dataset.dcard;
+    if(c.checked === AUTO[k]) delete dashPref[k]; else dashPref[k] = c.checked;   // matching the recommendation again = back to automatic
+    store.set("dashCards", dashPref); renderDash(); const again = el.querySelector(`[data-dcard="${k}"]`); if(again) again.focus({preventScroll:true}) });
   const rt = $("#d-retake"); if(rt) rt.onclick = () => { openProfileForm(); goTo($("#tools")) };
   el.querySelectorAll("[data-more]").forEach(b => b.onclick = () => { el.querySelectorAll(`[data-more-of="${b.dataset.more}"]`).forEach(x => x.hidden = false); b.remove() });
   el.querySelectorAll("[data-go2]").forEach(b => b.onclick = () => showTab(b.dataset.go2));
@@ -2064,7 +2090,7 @@ function renderDash(){
   const nx = $("#d-next"); if(nx) nx.onclick = () => { profile.rung++; store.set("profile", profile); rmCur = profile.rung; store.set("rung", rmCur); applyProfile(); renderDash() };
   $("#d-reset").onclick = () => { $("#d-confirm").hidden = false };
   $("#d-no").onclick = () => { $("#d-confirm").hidden = true };
-  $("#d-yes").onclick = () => { ["profile","saved","rmDone","rung","kit","zip","certList","pathDone","pathOrder"].forEach(k => { try{ localStorage.removeItem("lu:"+k) }catch(e){} }); certList = []; pathDone = {}; pathOrder = null; renderCerts();
+  $("#d-yes").onclick = () => { dashPref = {}; ["profile","saved","rmDone","rung","kit","zip","certList","pathDone","pathOrder","dashCards"].forEach(k => { try{ localStorage.removeItem("lu:"+k) }catch(e){} }); certList = []; pathDone = {}; pathOrder = null; renderCerts();
     profile = null; saved = {}; rmDone = {}; rmCur = 1; kit = {}; applyProfile(); showTab("dash");
     renderKit(); renderRoadmap(); renderHello(); setZip(""); };
 }
@@ -2349,7 +2375,7 @@ window.LU = Object.assign(window.LU || {}, { rerender(){ if(profile) renderDash(
 <!-- Accounts: optional login with Netlify Identity. Syncs the dashboard (stored in this browser) to the user's account. -->
 <script type="module">
 const LU = window.LU || (window.LU = {});
-const SYNC = ["profile","saved","rmDone","rung","kit","zip","ladderVer","certList","pathDone","pathOrder"];
+const SYNC = ["profile","saved","rmDone","rung","kit","zip","ladderVer","certList","pathDone","pathOrder","dashCards"];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ls = { get(k){ try{ return localStorage.getItem("lu:"+k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem("lu:"+k,v) }catch(e){} }, del(k){ try{ localStorage.removeItem("lu:"+k) }catch(e){} } };
