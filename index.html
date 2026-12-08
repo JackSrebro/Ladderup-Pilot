@@ -1310,7 +1310,7 @@ const KIT = {
   "Bunk room":["Sheets, pillow, and blanket","Shower kit and flip-flops","Deodorant","Toothbrush and toothpaste","Razor and shaving cream","Phone charger"],
   "Kitchen & paperwork":["Food money for house meals (preferably cash)","Copies of licenses and ID","Department SOP book or app"]
 };
-const KIT_NOTE = {"Uniform":"What you need here depends on what your department requires, so check with your officer before you buy anything."};
+const KIT_NOTE = {};   // per-group notes (none now: the intro already says to check with your officer)
 let kit = store.get("kit", {});
 { // checks used to be saved by position; move them to item names so editing the list never shifts them
   const OLD = {"Uniform":["Two sets of station uniforms","Belt and boots","Job shirt or jacket for the weather","Undershirts, socks, and underwear for 24+ hours"],"On the rig":KIT["On the rig"],"Bunk room":["Sheets, pillow, and blanket","Shower kit and flip-flops","Phone charger"],"Kitchen & paperwork":["Food money for house meals (preferably cash)","Your share for the coffee fund","Copies of licenses and ID","Department SOP book or app"]};
