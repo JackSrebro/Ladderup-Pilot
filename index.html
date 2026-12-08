@@ -110,6 +110,12 @@ button,input,select{font:inherit;color:inherit}
 input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;margin:0;flex:none;cursor:pointer}
 /* app */
 .app{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.welcome-note{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--brass-wash)}
+.welcome-note[hidden]{display:none}
+.welcome-note > div{flex:1 1 320px;display:grid;gap:3px}
+.welcome-note p{margin:0;font-size:14.5px;color:var(--ink)}
+.welcome-note .wn-h{font-weight:700;font-size:15.5px}
+.welcome-note a{color:var(--ink);font-weight:600;text-decoration:underline}
 .app-bar{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--sunk);flex-wrap:wrap;font-size:13.5px;color:var(--ink-2)}
 .app-bar b{color:var(--ink);font-size:15px}
 .app-bar .upd{margin-left:auto;font-family:var(--f-mono);font-size:12px}
@@ -631,6 +637,11 @@ html.lenis,html.lenis body{height:auto}
     <div class="wrap">
       <div class="app">
         <div class="app-bar"><b>Ladder Up</b><span id="area-note">Showing all listings</span><span class="upd" id="upd"></span></div>
+        <div class="welcome-note" id="welcome-note" role="status" hidden>
+          <div><p class="wn-h">Thanks for Joining Ladder Up!</p>
+            <p>We're still in our pilot, so your feedback helps a lot. If you have questions or spot anything wrong, email me at <a class="mail" href="mailto:jack@ladder-up.net?subject=Ladder%20Up%20Pilot" target="_blank" rel="noopener">jack@ladder-up.net</a>.&nbsp;—&nbsp;Jack</p></div>
+          <button type="button" class="btn btn-quiet btn-sm" id="welcome-ok">Got It</button>
+        </div>
         <div class="tabs" role="tablist" aria-label="Ladder Up tools" id="tabs" data-lenis-prevent-horizontal>
           <button class="tab" role="tab" id="tab-dash" aria-controls="p-dash" data-tab="dash">My Dashboard</button>
           <button class="tab" role="tab" id="tab-roadmap" aria-controls="p-roadmap" data-tab="roadmap">My Roadmap</button>
@@ -1555,6 +1566,8 @@ function saveProfile(e){
   store.set("profile", profile);
   rmCur = profile.rung; store.set("rung", rmCur);
   $("#prof-form").hidden = true; $("#dash").hidden = false;
+  if(!prev.name) store.set("welcomeNote", true);   // first time: thank them and invite feedback
+  showWelcome();
   applyProfile(); setZip(z); showTab(profile.stage ? "roadmap" : "dash"); goTo($("#tools"));
   if(window.LU && window.LU.afterProfileSave) window.LU.afterProfileSave(profile);
   if(join) joinPilot(profile);
@@ -1588,8 +1601,10 @@ function applyProfile(){
   }
   renderRoadmap(); renderHello();
 }
+function showWelcome(){ const w = $("#welcome-note"); if(w) w.hidden = !(profile && store.get("welcomeNote", false)) }
+$("#welcome-ok").addEventListener("click", () => { store.set("welcomeNote", false); showWelcome() });
 function renderHello(){
-  const h = $("#hello");
+  const h = $("#hello"); showWelcome();
   if(!profile){ h.hidden = true; return }
   const hired = profile.rung >= 6 || profile.stage === "probation" || profile.stage === "career";
   // Already hired: point to upcoming continuing education instead of jobs
