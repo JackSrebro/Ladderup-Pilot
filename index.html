@@ -670,6 +670,7 @@ html.lenis,html.lenis body{height:auto}
               <p class="qz-sub">A few quick questions and we'll build a path that fits your situation. Takes about a minute.</p>
               <div class="pf-quick" id="pf-quick" hidden><button type="button" class="btn btn-line auth-google" id="pf-google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue With Google</button><p class="consent-note">By continuing, you confirm you're 13 or older (with a parent's or guardian's OK if you're under 18) and agree to our <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p><span>Fills in your name and email and creates your free account. Already have one? <button type="button" class="linkish" data-auth="login">Log in</button>.</span></div>
               <div class="opts" data-q="stage"></div>
+              <div id="promo-q" hidden><p class="qz-q qz-q2">Have You Been Promoted?</p><p class="qz-sub">Engineer, Lieutenant, Captain, or higher. If so, we'll focus your dashboard on continuing education.</p><div class="opts" data-q="promoted"></div></div>
               <div class="unlock" id="unlock"></div>
             </section>
             <section class="qs" data-step="have" hidden>
@@ -1395,13 +1396,16 @@ const QOPTS = {
   pay: [["pay","I Can Pay"],["aid","I'll Need Help Paying"]],
   age: [["u13","Under 13"],["u18","13 to 17"],["18-20","18 to 20"],["21-34","21 to 34"],["35+","35 or Older"],["na","Prefer Not to Say"]],
   veteran: [["yes","Yes"],["no","No"],["na","Prefer Not to Say"]],
+  promoted: [["yes","Yes"],["no","No"]],
   focus: [["engineer","Engineer or Driver"],["officer","Lieutenant or Captain"],["medic","Paramedic"],["ce","Continuing Education Classes"],["unsure","Not Sure Yet"]]
 };
 let QA = {focus:[]}, qzI = 0;
 $$("#prof-form .opts").forEach(el => { const q = el.dataset.q;
   el.setAttribute("role", el.hasAttribute("data-multi") ? "group" : "radiogroup");
   el.innerHTML = QOPTS[q].map(([v,t,sub]) => `<button type="button" class="opt" data-v="${v}" aria-pressed="false"><b>${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:""}</button>`).join("") });
-const qzSteps = () => (QA.stage && STAGES[QA.stage].hired) ? ["stage","have","focus","where","you"] : ["stage","have","goal","life","about","where","you"];
+/* Career firefighters who answered Yes to "Have You Been Promoted?": continuing education only */
+function isPromoted(p){ return !!p && p.stage === "career" && p.promoted === "yes" }
+const qzSteps = () => isPromoted(QA) ? ["stage","have","where","you"] : (QA.stage && STAGES[QA.stage].hired) ? ["stage","have","focus","where","you"] : ["stage","have","goal","life","about","where","you"];
 const qzIsLast = () => qzI === qzSteps().length - 1;
 function rungFor(){
   const st = STAGES[QA.stage]; if(!st) return 1;
@@ -1420,6 +1424,7 @@ function rungFor(){
 function ageUI(){ $("#pf-u13").hidden = QA.age !== "u13"; $("#pf-parent-row").hidden = QA.age !== "u18" }
 function qzSync(){
   ageUI();
+  $("#promo-q").hidden = QA.stage !== "career";
   { // Already a paramedic: don't offer Paramedic as something to work toward
     const hasMedic = !!$('[data-cert="medic"]:checked'), mb = $('#prof-form .opts[data-q="focus"] .opt[data-v="medic"]');
     if(mb) mb.hidden = hasMedic;
@@ -1447,6 +1452,7 @@ function qzErr(msg){ const e = $("#pf-err"); e.textContent = msg; e.hidden = fal
 function qzMissing(){
   const step = qzSteps()[qzI];
   if(step==="stage" && !QA.stage) return "Pick the one closest to where you are.";
+  if(step==="stage" && QA.stage==="career" && !QA.promoted) return "Let us know if you've been promoted.";
   if(step==="have" && !$$("[data-cert]:checked").length && !$("#pf-none-yet").checked) return "Check what you have, or pick None of These Yet.";
   if(step==="have"){ const cc = $$("[data-cert]:checked").map(x => x.dataset.cert), h = k => cc.includes(k), s = QA.stage, back = "go back and change where you are";
     const FF = "Basic Operations Firefighter / Firefighter II";
@@ -1497,7 +1503,7 @@ function qzFill(p){
   const stageFromRung = {1:"new",2:"emtclass",3:"academy",4:"medicschool",5:"testing",6:"probation",7:"career"};
   const st0 = p.stage || (profile ? stageFromRung[p.rung] : null);
   QA = { stage: st0 && STAGES[st0] && STAGES[st0].hidden ? "between" : st0, goal: profile ? p.goal : null, timeline: p.timeline || null, schedule: p.schedule || null,
-         pay: p.pay || null, age: p.age || null, veteran: p.veteran || null, focus: p.focus || [] };
+         pay: p.pay || null, age: p.age || null, veteran: p.veteran || null, focus: p.focus || [], promoted: p.promoted || null };
   $("#pf-parent").checked = !!p.parentOk;
   $("#pf-none-yet").checked = !!profile && !(p.certs || []).length;
   qzShow(0);
@@ -1560,7 +1566,7 @@ function saveProfile(e){
               certs: $$("[data-cert]:checked").map(c => c.dataset.cert), joined: !!prev.joined, joinSent: prev.joinSent,
               stage: QA.stage || null, timeline: QA.timeline || null, schedule: QA.schedule || null, pay: QA.pay || null,
               pathCerts: (prev.pathCerts || []).filter(k => $$("[data-cert]:checked").some(c => c.dataset.cert === k)),
-              age: QA.age || null, parentOk: QA.age === "u18" ? $("#pf-parent").checked : undefined, veteran: QA.veteran || null, focus: QA.focus || [] };
+              age: QA.age || null, parentOk: QA.age === "u18" ? $("#pf-parent").checked : undefined, veteran: QA.veteran || null, focus: isPromoted(QA) ? ["ce"] : (QA.focus || []), promoted: QA.stage === "career" ? (QA.promoted || null) : null };   // promoted: continuing education only
   e.preventDefault();
   if(join){ profile.joined = true; profile.joinSent = false; profile.joinedAt = new Date().toISOString() }
   store.set("profile", profile);
@@ -1606,7 +1612,7 @@ $("#welcome-ok").addEventListener("click", () => { store.set("welcomeNote", fals
 function renderHello(){
   const h = $("#hello"); showWelcome();
   if(!profile){ h.hidden = true; return }
-  const hired = profile.rung >= 6 || profile.stage === "probation" || profile.stage === "career";
+  const hired = profile.rung >= 6 || STAGES[profile.stage]?.hired;
   // Already hired: point to upcoming continuing education instead of jobs
   const n = hired ? (D.ce ? D.ce.courses : []).filter(c => { const nx = nextSession(c); return nx && daysTo(nx.s) >= 0 && inRange(miles(c.lat,c.lng)) }).length
                   : myJobs().length;
@@ -1660,7 +1666,7 @@ function buildPath(p){
     // Promotion goes Engineer/Driver first, then Lieutenant/Captain.
     const picks = (p.focus && p.focus.length ? p.focus : ["unsure"]), promo = ["engineer","officer"];
     // Anyone without a paramedic license gets the paramedic step right after continuing education, before Engineer/Driver.
-    if(!c.has("medic")) steps.push({id:"medic", t:"Earn Your Paramedic License", why:"Most departments here hire Firefighter/Paramedics and pay more for it, and it's often needed for promotion. Many departments sponsor paramedic school for their firefighters, so ask your training officer before you pay.", items:pathPrograms("medic", p)});
+    if(!c.has("medic") && !isPromoted(p)) steps.push({id:"medic", t:"Earn Your Paramedic License", why:"Most departments here hire Firefighter/Paramedics and pay more for it, and it's often needed for promotion. Many departments sponsor paramedic school for their firefighters, so ask your training officer before you pay.", items:pathPrograms("medic", p)});
     const order = promo.filter(f => picks.includes(f));
     if(p.stage === "career" && !order.some(f => promo.includes(f)) && !(picks.length === 1 && picks[0] === "ce"))
       steps.push({id:"promo", ce:"officer", t:"Get Ready for Promotion", why:"Promotional exams for Engineer, Lieutenant, and Captain usually require years of service plus OSFM certifications such as Fire Apparatus Engineer, Company Fire Officer, and Fire Service Instructor I. The CE you take counts toward them, so check your department's requirements and plan your courses around them.", items:pathCE(CE_FOCUS.officer), go:"ce"});
@@ -2021,8 +2027,8 @@ function renderDash(){
   const o = D.zips[profile.zip], r = RUNGS[profile.rung-1] || RUNGS[0];
   const steps = r.steps.map((s,k) => ({s, done: stepDone(profile.rung, k), auto: autoDone(profile.rung, k)}));
   const jobs = myJobs().sort((a,b) => ((a.deadline?daysTo(a.deadline):1e6)-(b.deadline?daysTo(b.deadline):1e6)));
-  const t = nextType(profile);
-  const onDept = profile.rung >= 6, hired = onDept || profile.stage === "probation" || profile.stage === "career";
+  const t = isPromoted(profile) ? null : nextType(profile);   // promoted: continuing education only
+  const onDept = profile.rung >= 6, hired = onDept || !!(STAGES[profile.stage] && STAGES[profile.stage].hired);
   const classes = t ? D.programs.filter(p => p.type===t && (onDept || p.sponsor!=="sponsored"))
     .map(p => ({...p, mi: miles(p.lat,p.lng)})).sort((a,b)=>(a.status==="full")-(b.status==="full") || (a.status==="check")-(b.status==="check") || (a.mi??1e9)-(b.mi??1e9)).slice(0,3) : [];
   const forType = t==="academy" ? "fire" : t || (profile.goal==="emt"?"emt":"medic");
