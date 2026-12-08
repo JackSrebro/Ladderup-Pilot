@@ -1414,6 +1414,16 @@ function qzMissing(){
   const step = qzSteps()[qzI];
   if(step==="stage" && !QA.stage) return "Pick the one closest to where you are.";
   if(step==="have" && !$$("[data-cert]:checked").length && !$("#pf-none-yet").checked) return "Check what you have, or pick None of These Yet.";
+  if(step==="have"){ const cc = $$("[data-cert]:checked").map(x => x.dataset.cert), h = k => cc.includes(k), s = QA.stage, back = "go back and change where you are";
+    const FF = "Basic Operations Firefighter / Firefighter II";
+    if(s==="emtclass" && h("emt")) return `You said you're in EMT class, but you also checked EMT License. Uncheck EMT License, or ${back}.`;
+    if(s==="medicschool" && h("medic")) return `You said you're in paramedic school, but you also checked Paramedic License. Uncheck Paramedic License, or ${back}.`;
+    if(s==="medicschool" && !h("emt")) return `Paramedic school requires an EMT license. Check EMT License, or ${back}.`;
+    if(s==="academy" && h("ffii")) return `You said you're in the fire academy, but you also checked ${FF}. Uncheck it, or ${back}.`;
+    if(s==="emt" && !h("emt")) return `You said you're a licensed EMT. Check EMT License, or ${back}.`;
+    if(s==="medic" && !h("medic")) return `You said you're a licensed paramedic. Check Paramedic License, or ${back}.`;
+    if(s==="ffcert" && !h("ffii")) return `You said you're a certified firefighter. Check ${FF}, or ${back}.`;
+  }
   if(step==="goal" && !QA.goal) return "Pick a goal. \"Not Sure Yet\" is fine.";
   if(step==="goal" && !QA.timeline) return "Pick how soon you want to be hired.";
   if(step==="focus" && !(QA.focus || []).length) return "Pick at least one. \"Not Sure Yet\" is fine.";
