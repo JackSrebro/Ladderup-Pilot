@@ -1332,8 +1332,8 @@ function missingFor(j){ return j.needs ? j.needs.filter(c => !has(c)) : null }
 function qualChip(j){
   if(!profile) return "";
   const m = missingFor(j);
-  if(m === null) return `<span class="chip">Check requirements</span>`;
-  return m.length ? `<span class="chip chip-warn">You need: ${m.map(c=>CERT[c]).join(", ")}</span>` : `<span class="chip chip-good">You meet the listed requirements</span>`;
+  if(m === null) return `<span class="chip">See posting for requirements</span>`;
+  return m.length ? `<span class="chip chip-warn">Listed: ${m.map(c=>CERT[c]).join(", ")}</span>` : `<span class="chip chip-good">You meet the listed requirements</span>`;
 }
 /* What to train for next, from goal + what they hold */
 function nextType(p){
@@ -1594,8 +1594,8 @@ function renderHello(){
   const hired = profile.rung >= 6 || profile.stage === "probation" || profile.stage === "career";
   // Already hired: point to upcoming continuing education instead of jobs
   const n = hired ? (D.ce ? D.ce.courses : []).filter(c => { const nx = nextSession(c); return nx && daysTo(nx.s) >= 0 && inRange(miles(c.lat,c.lng)) }).length
-                  : myJobs().filter(j => missingFor(j) && !missingFor(j).length).length;
-  const line = !n ? "" : hired ? ` ${n} continuing education course${n===1?" is":"s are"} coming up near you.` : ` ${n} open job${n===1?"":"s"} match${n===1?"es":""} your certifications.`;
+                  : myJobs().length;
+  const line = !n ? "" : hired ? ` ${n} continuing education course${n===1?" is":"s are"} coming up near you.` : ` ${n} open job${n===1?" is":"s are"} posted near you.`;
   h.hidden = false;
   h.innerHTML = `<span>Welcome back, <b>${esc(profile.name)}</b>.${line}</span><button type="button" class="btn btn-red btn-sm" id="hello-go">${profile.stage ? "Continue My Roadmap" : "Open My Dashboard"}</button>`;
   $("#hello-go").onclick = () => { showTab(profile.stage ? "roadmap" : "dash"); goTo($("#tools")) };
@@ -1631,7 +1631,7 @@ function partTimeItems(p){
   return liveJobs().filter(isPart).map(j => ({...j, mi: miles(j.lat,j.lng), miss: missingFor(j)}))
     .sort((a,b) => (a.status==="check")-(b.status==="check") || (a.mi??1e9)-(b.mi??1e9))
     .map(j => ({t:`${j.title} · ${j.dept}`, m:`${j.payHr?`$${j.payHr}/hr · `:""}${j.status==="check"?"Call to confirm it's open":(j.deadlineNote||"").replace(/\.$/,"")}`, mi:j.mi, url:j.apply, b:"Apply",
-      chip: j.miss && j.miss.includes("medic") ? "Needs Paramedic" : ""}));
+      chip: j.miss && j.miss.includes("medic") ? "Listed: " + CERT.medic : ""}));
 }
 function buildPath(p){
   const c = new Set((p.certs || []).filter(k => !(p.pathCerts || []).includes(k))), g = goalOf(p), ff = g==="ffpm" || g==="ffemt", steps = [];  // certs earned by checking off roadmap tasks keep their step on the roadmap (shown as done)
@@ -1696,7 +1696,7 @@ function buildPath(p){
     if(p.veteran==="yes") notes.push("Veterans get 5 preference points on Illinois firefighter hiring lists.");
     if(soon.length) notes.push(`Expected to test within a year: ${soon.map(d=>d.name).join(", ")}.`);
     steps.push({id:"apply", t:"Test and Apply", why: notes.join(" ") || "Apply to every department you'd work for. Most test only every two years.",
-      items: jobs.map(j => ({t:`${j.title} · ${j.dept}`, m:`${j.deadline?`Due ${fmtDate(j.deadline)}`:"No deadline posted"}${j.miss&&j.miss.length?` · You need: ${j.miss.map(k=>CERT[k]).join(", ")}`:j.miss?" · You meet the listed requirements":""}`, mi:miles(j.lat,j.lng), url:j.apply, b:"Apply"})), go:"jobs"});
+      items: jobs.map(j => ({t:`${j.title} · ${j.dept}`, m:`${j.deadline?`Due ${fmtDate(j.deadline)}`:"No deadline posted"}${j.miss&&j.miss.length?` · Listed: ${j.miss.map(k=>CERT[k]).join(", ")}`:j.miss?" · You meet the listed requirements":""}`, mi:miles(j.lat,j.lng), url:j.apply, b:"Apply"})), go:"jobs"});
   }
   if((g==="ffpm") && !c.has("medic") && !medicFirst) medicStep();
   // After getting hired: probation, then continuing education for the rest of the career
@@ -2006,7 +2006,6 @@ function renderDash(){
   const o = D.zips[profile.zip], r = RUNGS[profile.rung-1] || RUNGS[0];
   const steps = r.steps.map((s,k) => ({s, done: stepDone(profile.rung, k), auto: autoDone(profile.rung, k)}));
   const jobs = myJobs().sort((a,b) => ((a.deadline?daysTo(a.deadline):1e6)-(b.deadline?daysTo(b.deadline):1e6)));
-  const ready = jobs.filter(j => { const m = missingFor(j); return m && !m.length });
   const t = nextType(profile);
   const onDept = profile.rung >= 6, hired = onDept || profile.stage === "probation" || profile.stage === "career";
   const classes = t ? D.programs.filter(p => p.type===t && (onDept || p.sponsor!=="sponsored"))
@@ -2050,7 +2049,7 @@ function renderDash(){
     ${on("stats") ? `<div class="kpis">
       <div class="kpi"><b>${profile.rung}<span style="font-size:18px;color:var(--ink-3)"> / ${RUNGS.length}</span></b><small>${esc(r.t)}</small></div>
       <div class="kpi"><b>${steps.filter(s=>s.done).length} / ${steps.length}</b><small>Steps done on this rung</small></div>
-      ${hired ? `<div class="kpi"><b>${ceAll.length}</b><small>Continuing education courses coming up near you</small></div>` : `<div class="kpi"><b style="color:var(--red-ink)">${ready.length}</b><small>Open jobs you meet the listed requirements for</small></div>`}
+      ${hired ? `<div class="kpi"><b>${ceAll.length}</b><small>Continuing education courses coming up near you</small></div>` : `<div class="kpi"><b style="color:var(--red-ink)">${jobs.length}</b><small>Open jobs near you</small></div>`}
       <div class="kpi"><b>${dl.length ? (daysTo(dl[0].d)===0?"Today":daysTo(dl[0].d)+" days") : "None"}</b><small>${dl.length ? "Until the "+esc(dl[0].t) : "No dated deadlines coming up"}</small></div>
     </div>` : ""}
     ${on("path") ? renderPathPeek() : ""}
@@ -2062,7 +2061,7 @@ function renderDash(){
         ${dl.length ? `<ul class="mini">${dl.map(x=>`<li><div><p class="t">${esc(x.t)}</p><p class="m">${fmtDate(x.d)}</p></div><div class="r"><span class="chip ${daysTo(x.d)<=14?"chip-red":"chip-warn"}">${daysTo(x.d)} days</span>${x.go?`<button type="button" class="linkish" data-go2="${x.go}">Open</button>`:`<a class="linkish" href="${esc(x.url)}" target="_blank" rel="noopener">Open</a>`}</div></li>`).join("")}</ul>` : `<p class="dempty">Nothing with a date in your area right now.</p>`}</div>` : ""}
       ${on("jobs") ? `<div class="dcard wide"><div class="dcard-h"><h4>Jobs for You</h4><span class="hint">${jobs.length} open ${radiusTxt}</span></div>
         ${jobs.length ? `<ul class="mini" id="d-jobs">${jobs.map((j,ji)=>{ const m = missingFor(j);
-          return `<li${ji >= DASH_JOBS && !dashJobsOpen ? " hidden" : ""}><div><p class="t">${esc(j.title)} · ${esc(j.dept)}</p><p class="m">${isPart(j)?`<span class="chip chip-type-pt">Part-Time</span> `:""}${j.deadline?`Due ${fmtDate(j.deadline)}`:esc((j.deadlineNote||"").replace(/\.$/,""))}${j.pay?` · <span class="money">${fmt$(j.pay)}</span> starting pay`:j.payHr?` · <span class="money">$${j.payHr}/hr</span>`:""}${distTxt(j.mi)}${m===null?`<span class="chip">Check requirements</span>`:m.length?`<span class="chip chip-warn">You need: ${m.map(c=>CERT[c]).join(", ")}</span>`:`<span class="chip chip-good">You meet the listed requirements</span>`}</p>${j.needsNote&&m&&m.length?`<p class="m">${esc(j.needsNote)}</p>`:""}</div>
+          return `<li${ji >= DASH_JOBS && !dashJobsOpen ? " hidden" : ""}><div><p class="t">${esc(j.title)} · ${esc(j.dept)}</p><p class="m">${isPart(j)?`<span class="chip chip-type-pt">Part-Time</span> `:""}${j.deadline?`Due ${fmtDate(j.deadline)}`:esc((j.deadlineNote||"").replace(/\.$/,""))}${j.pay?` · <span class="money">${fmt$(j.pay)}</span> starting pay`:j.payHr?` · <span class="money">$${j.payHr}/hr</span>`:""}${distTxt(j.mi)}${qualChip(j)}</p>${j.needsNote&&m&&m.length?`<p class="m">${esc(j.needsNote)}</p>`:""}</div>
           <div class="r"><a class="btn btn-red btn-sm" href="${esc(j.apply)}" target="_blank" rel="noopener">Apply</a></div></li>` }).join("")}</ul>${jobs.length > DASH_JOBS ? `<button type="button" class="btn btn-line btn-sm dash-more" id="d-jobs-more" aria-expanded="${dashJobsOpen}" aria-controls="d-jobs">${dashJobsOpen ? "Show fewer jobs" : `Show all ${jobs.length} jobs`}</button>` : ""}` : `<p class="dempty">No open postings ${radiusTxt}. Try a wider distance in your profile, or check the Departments tab for upcoming testing.</p>`}</div>` : ""}
       ${on("training") ? `<div class="dcard"><div class="dcard-h"><h4>${t ? typeName[t]+" for Your Next Step" : "Training"}</h4>${t?`<button type="button" class="linkish" data-go2="classes">See all</button>`:""}</div>
         ${t ? `<ul class="mini">${classes.map(p=>`<li><div><p class="t">${esc(p.name)}</p><p class="m">${esc(p.provider)}${distTxt(p.mi)}${p.status==="full"?'<span class="chip chip-red">Full</span>':""}${p.status==="check"?'<span class="chip chip-warn">Not yet verified</span>':""}${p.sponsor==="open"?'<span class="chip chip-good">Open to anyone</span>':""}</p></div><div class="r">${p.cost!=null?`<span class="money">${fmt$(p.cost)}</span>`:""}${p.apply?`<a class="btn btn-red btn-sm" href="${esc(p.apply)}" target="_blank" rel="noopener">Apply</a>`:`<a class="linkish" href="${esc(p.url)}" target="_blank" rel="noopener">Details</a>`}</div></li>`).join("")}</ul>` : `<p class="dempty">You have the licenses your goal needs. Look at Advanced Training and promotion prep on your roadmap.</p>`}</div>` : ""}
