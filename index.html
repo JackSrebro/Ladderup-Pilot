@@ -621,7 +621,7 @@ html.lenis,html.lenis body{height:auto}
           </select>
           <button class="btn btn-red" type="submit">Search</button>
         </div>
-        <p class="hint" id="hs-hint">Try <button type="button" class="linkish" data-try="60441">60441</button> (Lockport), <button type="button" class="linkish" data-try="60451">60451</button> (New Lenox) or <button type="button" class="linkish" data-try="60544">60544</button> (Plainfield).</p>
+        <p class="hint" id="hs-hint">Covers the Chicagoland suburbs.</p>
       </form>
       <div class="facts" id="facts"></div>
     </div>
@@ -2121,7 +2121,6 @@ function renderDash(){
 
 /* Hero search + ZIP inputs */
 $$("[data-zip]").forEach(i => i.addEventListener("input", () => { if(i.value.replace(/\D/g,"").length===5 || i.value==="") setZip(i.value) }));
-$$("[data-try]").forEach(b => b.addEventListener("click", () => { $("#hs-zip").value = b.dataset.try }));
 /* The ZIP box at the top of the home page is where people change their home ZIP: a new 5-digit ZIP there is saved to their profile (and account). */
 $("#hs-zip").addEventListener("input", () => { const v = $("#hs-zip").value.replace(/\D/g,"");
   if(v.length !== 5) return; if(profile && profile.zip !== v){ profile = {...profile, zip: v}; store.set("profile", profile) } setZip(v) });
