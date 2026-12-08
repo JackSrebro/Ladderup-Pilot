@@ -152,7 +152,7 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;margin:0;f
 .rm-step:hover{background:var(--sunk)}
 .rm-step[aria-current="step"]{background:var(--red-wash)}
 .rm-num{font-family:var(--f-display);font-weight:800;font-size:22px;color:var(--ink-3);text-align:center}
-.rm-step.done .rm-num{color:var(--good)}
+.rm-step.done .rm-num{color:var(--good)} .rm-steps li.rm-done span:first-child{color:var(--ink-2)}
 .rm-step[aria-current="step"] .rm-num{color:var(--red-ink)}
 .rm-t{font-weight:600;font-size:15px}
 .rm-big{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:34px;line-height:.95}
@@ -1246,18 +1246,32 @@ const RUNGS = [
   store.set("ladderVer", 2);
 })();
 let rmCur = store.get("rung", 1), rmDone = store.get("rmDone", {});
+/* Ladder steps the person's licenses and certifications already cover are checked off automatically.
+   Rung n, step k (0-based) -> true when what they hold finishes it. */
+function autoDone(n, k){
+  if(!profile) return false;
+  const c = profile.certs || [], h = x => c.includes(x), lic = h("emt") || h("medic"), hired = profile.stage === "probation" || profile.stage === "career";
+  if(n === 1) return k === 2 ? !!profile.goal || lic || hired : (lic || h("ffii") || hired);
+  if(n === 2) return lic || hired;
+  if(n === 3) return k === 0 ? (h("cpat") && h("ladder")) || hired : (h("ffii") || hired);
+  if(n === 4) return h("medic");
+  if(n === 5) return hired;
+  if(n === 6) return profile.stage === "career";
+  return false;
+}
+const stepDone = (n, k) => !!rmDone[n+"-"+k] || autoDone(n, k);
 function renderRoadmap(){
-  $("#rm-list").innerHTML = RUNGS.map((r,i) => { const n=i+1, done = r.steps.every((_,k)=>rmDone[n+"-"+k]);
-    return `<li><button type="button" class="rm-step" data-r="${n}" ${n===rmCur?'aria-current="step"':""}><span class="rm-num">${n}</span><span class="rm-t">${esc(r.t)}</span></button></li>` }).join("");
+  $("#rm-list").innerHTML = RUNGS.map((r,i) => { const n=i+1, done = r.steps.every((_,k)=>stepDone(n,k));
+    return `<li><button type="button" class="rm-step${done?" done":""}" data-r="${n}" ${n===rmCur?'aria-current="step"':""}><span class="rm-num">${n}</span><span class="rm-t">${esc(r.t)}</span></button></li>` }).join("");
   const r = RUNGS[rmCur-1];
   $("#rm-detail").innerHTML = `<p class="eyebrow">Rung ${rmCur} of ${RUNGS.length}</p><h4 class="rm-big" style="margin-top:6px">${esc(r.t)}</h4>
-    <ul class="rm-steps">${r.steps.map(s=>`<li><span>${esc(s)}</span>${cpatStepLink(s)}</li>`).join("")}</ul>`;
+    <ul class="rm-steps">${r.steps.map((s,k)=>stepDone(rmCur,k)?`<li class="rm-done"><span>${esc(s)}</span> <span class="chip chip-good">Done</span></li>`:`<li><span>${esc(s)}</span>${cpatStepLink(s)}</li>`).join("")}</ul>`;
   renderLadder();
 }
 /* Hero ladder: same rungs as the roadmap, marks progress, opens the roadmap at a rung */
 function renderLadder(){
   const cur = profile ? profile.rung : rmCur;
-  $("#hero-ladder").innerHTML = RUNGS.map((r,i) => { const n = i+1, done = r.steps.every((_,k)=>rmDone[n+"-"+k]);
+  $("#hero-ladder").innerHTML = RUNGS.map((r,i) => { const n = i+1, done = r.steps.every((_,k)=>stepDone(n,k));
     return `<li><button type="button" class="rung ${n===cur?"cur":""} ${done?"done":""}" data-lr="${n}" aria-label="Rung ${n}: ${esc(r.t)}${n===cur?" (you are here)":""}"><span class="rung-bar"></span><span class="rung-num">${n}</span><span class="rung-t">${esc(r.t)}</span></button></li>` }).reverse().join("");
 }
 $("#hero-ladder").addEventListener("click", e => { const b = e.target.closest("[data-lr]"); if(!b) return;
@@ -1369,6 +1383,7 @@ function rungFor(){
   const st = STAGES[QA.stage]; if(!st) return 1;
   const c = $$("[data-cert]:checked").map(x => x.dataset.cert);
   if((QA.stage==="emt" || QA.stage==="medic") && c.includes("ffii")) return (goalOf({goal:QA.goal})==="ffpm" && !c.includes("medic")) ? 4 : 5;
+  if(!st.hired && st.rung < 3 && (c.includes("emt") || c.includes("medic"))) return 3;   // already licensed: past the EMT rung
   return st.rung;
 }
 function ageUI(){ $("#pf-u13").hidden = QA.age !== "u13"; $("#pf-parent-row").hidden = QA.age !== "u18" }
@@ -1799,10 +1814,13 @@ function nextBox(m){
    and the roadmap only changes order when the student picks a route here. */
 const ROUTE_NAME = {emt:"EMT", academy:"Fire Academy", medic:"Paramedic"};
 const ROUTE_TAG = {mid:"Most common", first:"Academy first", last:"Academy last"};
-function routeSeq(ord){ return applyOrder(buildPath(profile), ord).filter(x => ROUTE_NAME[x.id]).map(x => ROUTE_NAME[x.id]) }
+/* Licensed already (from their answers), so EMT isn't a roadmap step: show it first, marked done. */
+const emtHeld = () => !!profile && ((profile.certs||[]).includes("emt") || (profile.certs||[]).includes("medic")) && !buildPath(profile).some(x => x.id === "emt");
+function routeSeq(ord){ const s = applyOrder(buildPath(profile), ord).filter(x => ROUTE_NAME[x.id]).map(x => ROUTE_NAME[x.id]); return emtHeld() ? ["EMT (Done)", ...s] : s }
 function routePicker(m){
   const opts = ["mid", m.canFirst ? "first" : null, m.canLast ? "last" : null].filter(Boolean), chosen = !!(pathOrder && pathOrder.v);
-  const text = `<p>There's more than one way up the ladder. EMT, fire academy, and paramedic training can be completed in different orders depending on your schedule, your finances, and the departments you're targeting.</p>
+  const text = emtHeld() ? `<p>You already have your EMT license, so that part is done. What's left is the fire academy and paramedic school, and you can do them in either order.</p>
+    <p>Most students in our area do the fire academy next. With your EMT license and the academy, you can be hired by part-time departments, and even some full-time departments, before you have a paramedic license. Others go straight into paramedic school and finish with the academy.</p>` : `<p>There's more than one way up the ladder. EMT, fire academy, and paramedic training can be completed in different orders depending on your schedule, your finances, and the departments you're targeting.</p>
     <p>Most students in our area complete EMT and the fire academy first. With both, you can be hired by part-time departments, and even some full-time departments, before you have a paramedic license. Other students start with the fire academy, or go straight from EMT into paramedic school and finish with the academy.</p>
     <p><b>The one rule:</b> paramedic school always comes after your EMT license.</p>`;
   const open = routeOpen === null ? !chosen : routeOpen;
@@ -1944,7 +1962,7 @@ function renderDash(){
   if(!$("#prof-form").hidden) return;
   el.hidden = false;
   const o = D.zips[profile.zip], r = RUNGS[profile.rung-1] || RUNGS[0];
-  const steps = r.steps.map((s,k) => ({s, done: !!rmDone[profile.rung+"-"+k]}));
+  const steps = r.steps.map((s,k) => ({s, done: stepDone(profile.rung, k), auto: autoDone(profile.rung, k)}));
   const jobs = myJobs().sort((a,b) => ((a.deadline?daysTo(a.deadline):1e6)-(b.deadline?daysTo(b.deadline):1e6)));
   const ready = jobs.filter(j => { const m = missingFor(j); return m && !m.length });
   const t = nextType(profile);
@@ -1983,7 +2001,7 @@ function renderDash(){
     ${renderPathPeek()}
     <div class="dash-cols">
       <div class="dcard"><div class="dcard-h"><h4>Your Next Steps</h4><button type="button" class="linkish" data-go2="roadmap">Open roadmap</button></div>
-        <ul class="checks" style="margin-top:0">${steps.map((s,k)=>`<li><label class="check"><input type="checkbox" data-dstep="${profile.rung}-${k}" ${s.done?"checked":""}><span>${esc(s.s)}</span></label>${s.done?"":cpatStepLink(s.s)}</li>`).join("")}</ul>
+        <ul class="checks" style="margin-top:0">${steps.map((s,k)=>`<li><label class="check"><input type="checkbox" data-dstep="${profile.rung}-${k}" ${s.done?"checked":""} ${s.auto?"disabled":""}><span>${esc(s.s)}</span></label>${s.done?"":cpatStepLink(s.s)}</li>`).join("")}</ul>
         ${steps.every(s=>s.done) && profile.rung<RUNGS.length ? `<button type="button" class="btn btn-red btn-sm" id="d-next" style="justify-self:start">Move up to rung ${profile.rung+1}</button>` : ""}</div>
       <div class="dcard"><div class="dcard-h"><h4>Upcoming Deadlines</h4></div>
         ${dl.length ? `<ul class="mini">${dl.map(x=>`<li><div><p class="t">${esc(x.t)}</p><p class="m">${fmtDate(x.d)}</p></div><div class="r"><span class="chip ${daysTo(x.d)<=14?"chip-red":"chip-warn"}">${daysTo(x.d)} days</span>${x.go?`<button type="button" class="linkish" data-go2="${x.go}">Open</button>`:`<a class="linkish" href="${esc(x.url)}" target="_blank" rel="noopener">Open</a>`}</div></li>`).join("")}</ul>` : `<p class="dempty">Nothing with a date in your area right now.</p>`}</div>
