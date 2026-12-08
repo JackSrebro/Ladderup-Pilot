@@ -1359,13 +1359,15 @@ $("#pf-cancel").addEventListener("click", () => { $("#prof-form").hidden = true;
 /* Setup questionnaire: one question group per screen. Hired firefighters get a shorter branch. */
 const STAGES = {
   new:{t:"Brand New", s:"Just starting to look into it", rung:1}, emtclass:{t:"In EMT Class", rung:2},
-  emt:{t:"Licensed EMT", rung:3, certs:["emt"]}, academy:{t:"In Fire Academy", rung:3},
-  ffcert:{t:"Certified Firefighter", s:"Finished the fire academy, not hired yet", rung:5, certs:["ffii"]},
-  medicschool:{t:"In Paramedic School", rung:4, certs:["emt"]}, medic:{t:"Licensed Paramedic", rung:3, certs:["emt","medic"]},
+  academy:{t:"In Fire Academy", rung:3}, medicschool:{t:"In Paramedic School", rung:4, certs:["emt"]},
+  between:{t:"Between Steps", s:"Not in a class right now", rung:1},
+  // Retired choices: licenses are picked on the next screen. Kept so older saved answers still read correctly.
+  emt:{t:"Licensed EMT", rung:3, certs:["emt"], hidden:true}, medic:{t:"Licensed Paramedic", rung:3, certs:["emt","medic"], hidden:true},
+  ffcert:{t:"Certified Firefighter", rung:5, certs:["ffii"], hidden:true},
   testing:{t:"Testing for Jobs", rung:5}, probation:{t:"Hired, on Probation", rung:6, hired:true}, career:{t:"Career Firefighter", s:"Off probation", rung:7, hired:true}
 };
 const QOPTS = {
-  stage: Object.entries(STAGES).map(([v,o]) => [v, o.t, o.s || ""]),
+  stage: Object.entries(STAGES).filter(([v,o]) => !o.hidden).map(([v,o]) => [v, o.t, o.s || ""]),
   goal: [["ffpm","Firefighter/Paramedic","The most common hire in this area"],["ffemt","Firefighter/EMT",""],["medic","Paramedic","Ambulance or hospital work"],["emt","EMT",""],["unsure","Not Sure Yet","We'll start you on the Firefighter path"]],
   timeline: [["asap","As Soon as Possible"],["soon","Within 1–2 Years"],["exploring","Just Exploring"]],
   schedule: [["day","Daytime Classes Work"],["nights","Nights and Weekends, Around a Job"],["either","Either Works for Me"]],
@@ -1384,6 +1386,12 @@ function rungFor(){
   const st = STAGES[QA.stage]; if(!st) return 1;
   const c = $$("[data-cert]:checked").map(x => x.dataset.cert);
   if((QA.stage==="emt" || QA.stage==="medic") && c.includes("ffii")) return (goalOf({goal:QA.goal})==="ffpm" && !c.includes("medic")) ? 4 : 5;
+  if(QA.stage==="new" || QA.stage==="between"){   // placed by what they hold
+    const lic = c.includes("emt") || c.includes("medic");
+    if(!lic) return c.includes("ffii") ? 2 : 1;
+    if(!c.includes("ffii")) return 3;
+    return (goalOf({goal:QA.goal})==="ffpm" && !c.includes("medic")) ? 4 : 5;
+  }
   if(QA.stage==="ffcert"){ if(!c.includes("emt") && !c.includes("medic")) return 2; return (goalOf({goal:QA.goal})==="ffpm" && !c.includes("medic")) ? 4 : 5 }
   if(!st.hired && st.rung < 3 && (c.includes("emt") || c.includes("medic"))) return 3;   // already licensed: past the EMT rung
   return st.rung;
@@ -1461,7 +1469,8 @@ $("#pf-none-yet").addEventListener("change", e => { if(e.target.checked) $$("[da
 $("#pf-parent").addEventListener("change", qzNextState); $("#pf-zip").addEventListener("input", qzNextState);
 function qzFill(p){
   const stageFromRung = {1:"new",2:"emtclass",3:"academy",4:"medicschool",5:"testing",6:"probation",7:"career"};
-  QA = { stage: p.stage || (profile ? stageFromRung[p.rung] : null), goal: profile ? p.goal : null, timeline: p.timeline || null, schedule: p.schedule || null,
+  const st0 = p.stage || (profile ? stageFromRung[p.rung] : null);
+  QA = { stage: st0 && STAGES[st0] && STAGES[st0].hidden ? "between" : st0, goal: profile ? p.goal : null, timeline: p.timeline || null, schedule: p.schedule || null,
          pay: p.pay || null, age: p.age || null, veteran: p.veteran || null, focus: p.focus || [] };
   $("#pf-parent").checked = !!p.parentOk;
   $("#pf-none-yet").checked = !!profile && !(p.certs || []).length;
