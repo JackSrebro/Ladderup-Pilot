@@ -209,6 +209,7 @@ input[type="checkbox"]{accent-color:var(--red);width:18px;height:18px;margin:0;f
 .qz-q2{margin-top:10px}
 .qz-sub{font-size:14.5px;color:var(--ink-2);margin:-4px 0 0}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.opt[hidden]{display:none}
 .opt{display:grid;gap:2px;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;min-height:48px}
 .opt b{font-size:15px;font-weight:600}
 .opt small{font-size:13px;color:var(--ink-3)}
@@ -1399,6 +1400,11 @@ function rungFor(){
 function ageUI(){ $("#pf-u13").hidden = QA.age !== "u13"; $("#pf-parent-row").hidden = QA.age !== "u18" }
 function qzSync(){
   ageUI();
+  { // Already a paramedic: don't offer Paramedic as something to work toward
+    const hasMedic = !!$('[data-cert="medic"]:checked'), mb = $('#prof-form .opts[data-q="focus"] .opt[data-v="medic"]');
+    if(mb) mb.hidden = hasMedic;
+    if(hasMedic && (QA.focus || []).includes("medic")) QA.focus = QA.focus.filter(v => v !== "medic");
+  }
   $$("#prof-form .opts").forEach(el => { const q = el.dataset.q, cur = QA[q];
     el.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-pressed", String(Array.isArray(cur) ? cur.includes(b.dataset.v) : cur===b.dataset.v))) });
   if(QA.goal) $("#pf-goal").value = QA.goal;
