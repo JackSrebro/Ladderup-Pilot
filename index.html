@@ -1360,6 +1360,7 @@ $("#pf-cancel").addEventListener("click", () => { $("#prof-form").hidden = true;
 const STAGES = {
   new:{t:"Brand New", s:"Just starting to look into it", rung:1}, emtclass:{t:"In EMT Class", rung:2},
   emt:{t:"Licensed EMT", rung:3, certs:["emt"]}, academy:{t:"In Fire Academy", rung:3},
+  ffcert:{t:"Certified Firefighter", s:"Finished the fire academy, not hired yet", rung:5, certs:["ffii"]},
   medicschool:{t:"In Paramedic School", rung:4, certs:["emt"]}, medic:{t:"Licensed Paramedic", rung:3, certs:["emt","medic"]},
   testing:{t:"Testing for Jobs", rung:5}, probation:{t:"Hired, on Probation", rung:6, hired:true}, career:{t:"Career Firefighter", s:"Off probation", rung:7, hired:true}
 };
@@ -1383,6 +1384,7 @@ function rungFor(){
   const st = STAGES[QA.stage]; if(!st) return 1;
   const c = $$("[data-cert]:checked").map(x => x.dataset.cert);
   if((QA.stage==="emt" || QA.stage==="medic") && c.includes("ffii")) return (goalOf({goal:QA.goal})==="ffpm" && !c.includes("medic")) ? 4 : 5;
+  if(QA.stage==="ffcert"){ if(!c.includes("emt") && !c.includes("medic")) return 2; return (goalOf({goal:QA.goal})==="ffpm" && !c.includes("medic")) ? 4 : 5 }
   if(!st.hired && st.rung < 3 && (c.includes("emt") || c.includes("medic"))) return 3;   // already licensed: past the EMT rung
   return st.rung;
 }
