@@ -563,6 +563,21 @@ html.lenis,html.lenis body{height:auto}
 .lu-del{max-width:460px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--surface);color:var(--ink)}.lu-del::backdrop{background:rgba(0,0,0,.45)}
 .lu-del h3{margin:0 0 8px}.lu-del p{color:var(--ink-2);font-size:15px} .ext-skip{margin:4px 0 16px;font-size:14px} .ext-skip input:checked + span{color:inherit;text-decoration:none}.del-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:14px}
 .foot p{font-size:13px;color:var(--ink-3);max-width:70em}
+.wn{background:var(--surface);border-bottom:1px solid var(--line)}
+.wn[hidden]{display:none}
+.wn-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 0}
+.wn-tag{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink);display:inline-flex;align-items:center;gap:7px}
+.wn-tag i{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
+.wn-sum{font-size:14.5px;color:var(--ink);flex:1 1 360px;line-height:1.45;margin:0}
+.wn-sum b{font-weight:700}
+.wn-btns{display:flex;gap:6px;align-items:center}
+.wn-x{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer;display:grid;place-items:center}
+.wn-panel{border-top:1px solid var(--line-2);padding:14px 0 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px 28px}
+.wn-panel[hidden]{display:none}
+.wn-item h5{margin:0 0 4px;font-size:13px;font-family:var(--f-mono);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.wn-item p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.wn-item .linkish{color:var(--red-ink);font-weight:600;text-decoration:underline;font-size:inherit}
+.wn-foot{grid-column:1/-1;font-size:13px;color:var(--ink-3);margin:0}
 .demo-bar{background:var(--surface);border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink-2);text-align:center;padding:7px 16px;line-height:1.4}
 .demo-bar a,.foot a.mail{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -589,6 +604,19 @@ html.lenis,html.lenis body{height:auto}
     <button type="button" class="acct-link" id="acct-btn" hidden>Log In</button>
   </div>
 </header>
+<div class="wn" id="whats-new" role="region" aria-label="This week's updates" hidden>
+  <div class="wrap">
+    <div class="wn-row">
+      <span class="wn-tag"><i aria-hidden="true"></i><span id="wn-date">Updated</span></span>
+      <p class="wn-sum" id="wn-sum"></p>
+      <div class="wn-btns">
+        <button type="button" class="btn btn-line btn-sm" id="wn-more" aria-expanded="false" aria-controls="wn-panel">See What's New</button>
+        <button type="button" class="wn-x" id="wn-close" aria-label="Hide this week's update"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+      </div>
+    </div>
+    <div class="wn-panel" id="wn-panel" hidden></div>
+  </div>
+</div>
 
 <main id="top">
   <section class="hero">
@@ -1000,6 +1028,23 @@ $("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-ta
 $("#tabs").addEventListener("keydown", e => { if(!["ArrowLeft","ArrowRight"].includes(e.key)) return;
   const i = TABS.indexOf(store.get("tab","classes")), n = (i + (e.key==="ArrowRight"?1:-1) + TABS.length) % TABS.length; showTab(TABS[n], true) });
 $$("[data-go]").forEach(a => a.addEventListener("click", () => showTab(a.dataset.go)));
+
+/* This Week on Ladder Up: the weekly refresh writes LADDER_DATA.whatsNew = {date, summary, items:[{h, t, go?, link?}], foot?}.
+   summary may hold <b>; everything else is plain text. Hidden once dismissed until the next week's update. */
+(function renderWhatsNew(){
+  const W = D.whatsNew, el = $("#whats-new");
+  if(!W || !W.date || !el || store.get("wnSeen", null) === W.date) return;
+  const d = new Date(W.date + "T12:00:00");
+  $("#wn-date").textContent = "Updated " + d.toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"});
+  $("#wn-sum").innerHTML = esc(W.summary || "").replace(/&lt;b&gt;/g, "<b>").replace(/&lt;\/b&gt;/g, "</b>");
+  $("#wn-panel").innerHTML = (W.items || []).map(i => `<div class="wn-item"><h5>${esc(i.h)}</h5><p>${esc(i.t)}${i.go ? ` <button type="button" class="linkish" data-wn-go="${esc(i.go)}">${esc(i.link || "See more")}</button>` : ""}</p></div>`).join("")
+    + (W.foot ? `<p class="wn-foot">${esc(W.foot)}</p>` : "");
+  el.hidden = false;
+  const more = $("#wn-more"), panel = $("#wn-panel");
+  more.onclick = () => { const open = panel.hidden; panel.hidden = !open; more.setAttribute("aria-expanded", open); more.textContent = open ? "Show Less" : "See What's New" };
+  $("#wn-close").onclick = () => { el.hidden = true; store.set("wnSeen", W.date) };
+  panel.addEventListener("click", e => { const b = e.target.closest("[data-wn-go]"); if(!b) return; showTab(b.dataset.wnGo); goTo($("#tools")) });
+})();
 
 function seg(id, onChange){ const el = $(id); el.addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return;
   el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b)); onChange(b.dataset.v) }); }

@@ -5569,3 +5569,35 @@ window.LADDER_DATA = {
     "60430":[41.56,-87.66,"Homewood"],"60601":[41.886,-87.62,"Chicago"]
   }
 };
+
+/* WHATS-NEW START: written by the weekly refresh with tools/whats-new.js. Replace everything between the START and END lines. */
+window.LADDER_DATA.whatsNew = {
+ "date": "2026-12-14",
+ "summary": "<b>6 new full-time jobs</b> · <b>5 departments</b> started hiring · <b>1 posting</b> closed",
+ "items": [
+  {
+   "h": "New Jobs",
+   "go": "jobs",
+   "link": "View on the Job Board",
+   "t": "6 new full-time jobs, including North Chicago, Roberts Park FPD, and Lincolnshire-Riverwoods FPD."
+  },
+  {
+   "h": "Started Hiring",
+   "go": "depts",
+   "link": "See Departments",
+   "t": "Alsip, North Chicago, Roberts Park FPD, Lincolnshire Riverwoods, and Pleasantview FPD."
+  },
+  {
+   "h": "Continuing Education",
+   "go": "ce",
+   "link": "Browse Courses",
+   "t": "4 new continuing education classes added."
+  },
+  {
+   "h": "Closed",
+   "t": "Posting closed: 1 full-time. Sauk Village no longer has an open posting."
+  }
+ ],
+ "foot": "Also rechecked this week: 39 training programs, every CPAT site, and 165 continuing education classes. No changes to class dates, CPAT dates, or funding."
+};
+/* WHATS-NEW END */
