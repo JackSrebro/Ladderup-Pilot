@@ -49,6 +49,17 @@
       ],
       "pending": [],
       "note": "Weekly run only (monthly not due until Dec 15). Jobs: +Mount Prospect (NTN, no deadline); removed Itasca (closed Dec 7) and Montgomery part-time (Blue Line ad expired). Public Safety Testing would not load, so its rows were kept unverified. Programs and CPAT spot-checked (unchanged). IFSI: 122 classes (174 sessions)."
+    },
+    {
+      "date": "2026-12-14",
+      "done": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "pending": [],
+      "note": "Weekly run only (monthly due from Dec 15). Jobs: +North Chicago, +Roberts Park FPD, +Lincolnshire-Riverwoods FPD, +Pleasantview FPD, +Alsip, +Argonne National Laboratory; removed Sauk Village (closed Dec 9). Mount Prospect now shows a Jan 15, 2027 deadline. MCC paramedic page moved (new URL and 2026-27 cost). IFSI: 119 classes (168 sessions). Romeoville catalog not re-read."
     }
   ]
 }
