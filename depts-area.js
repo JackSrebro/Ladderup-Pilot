@@ -4,8 +4,8 @@
    status: testing status found on a check, [status, note, hiring/testing URL, last round's deadline (optional)].
    Departments with no entry had no open posting on the job boards listed in boardsNote when last checked. */
 window.LADDER_AREA = {
-  checked: "2026-12-07",
-  boardsNote: "No open posting found on Public Safety Testing, National Testing Network, The Blue Line or the Illinois Fire Chiefs job board (checked Dec 7, 2026). Some departments only post on their own website.",
+  checked: "2026-12-14",
+  boardsNote: "No open posting found on Public Safety Testing, National Testing Network, The Blue Line or the Illinois Fire Chiefs job board (checked Dec 14, 2026). Some departments only post on their own website.",
   county: {"lockport":"Will","homer":"Will","newlenox":"Will","frankfort":"Will","mokena":"Will","manhattan":"Will","plainfield":"Will","bolingbrook":"Will","romeoville":"Will","lemont":"Cook","eastjoliet":"Will","joliet":"Will","orland":"Cook","tinley":"Cook","palosheights":"Cook","northpalos":"Cook","manteno":"Kankakee","troy":"Will","channahon":"Will","crete":"Will","monee":"Will","wilmington":"Will"},
   status: {
     "a-highland-park":["open","Firefighter/EMT and Firefighter/Paramedic applications are due Jan 5, 2027.","https://www.cityhpil.com/careers"],
@@ -15,7 +15,7 @@ window.LADDER_AREA = {
     "a-wood-dale":["closed","The last Firefighter/Paramedic round closed Nov 30, 2026.","https://candidates.nationaltestingnetwork.com/#/jobs/2716","2026-11-30"],
     "a-oakbrook-terrace":["open","Firefighter/Paramedic testing through National Testing Network. Applications close Dec 18, 2026.","https://candidates.nationaltestingnetwork.com/#/jobs/2702"],
     "a-itasca":["closed","The last Firefighter/Paramedic round closed Dec 7, 2026.","https://candidates.nationaltestingnetwork.com/#/jobs/3197","2026-12-07"],
-    "a-mount-prospect":["rolling","Firefighter/Paramedic testing through National Testing Network opened Dec 7, 2026, with no deadline listed. Starting pay is $89,902.43.","https://candidates.nationaltestingnetwork.com/#/jobs/3545"],
+    "a-mount-prospect":["open","Firefighter/Paramedic testing through National Testing Network. The Blue Line posting lists a Jan 15, 2027, deadline. Starting pay is $89,902.43.","https://candidates.nationaltestingnetwork.com/#/jobs/3545"],
     "a-elburn-countryside-fpd":["open","Firefighter/Paramedic testing through National Testing Network. Applications close Dec 21, 2026.","https://candidates.nationaltestingnetwork.com/#/jobs/394"],
     "a-calumet-city":["open","Firefighter/Paramedic testing through National Testing Network. Applications close Dec 31, 2026.","https://candidates.nationaltestingnetwork.com/#/jobs/2148"],
     "a-greater-round-lake-fpd":["closed","The last Firefighter testing round closed Nov 20, 2026.","https://candidates.nationaltestingnetwork.com/#/jobs/3514","2026-11-20"],
@@ -25,7 +25,7 @@ window.LADDER_AREA = {
     "a-franklin-park":["open","Firefighter/Paramedic testing through National Testing Network. Applications close Dec 18, 2026.","https://candidates.nationaltestingnetwork.com/#/jobs/2355"],
     "a-carpentersville":["open","Firefighter/Paramedic testing through National Testing Network. Applications close Dec 18, 2026.","https://candidates.nationaltestingnetwork.com/#/jobs/3007"],
     "a-arlington-heights":["closed","The last Firefighter testing round closed Nov 12, 2026.","https://www.publicsafetytesting.com/career-path/positions/firefighter","2026-11-12"],
-    "a-sauk-village":["open","Firefighter/EMT or Firefighter/Paramedic applications are due Dec 9, 2026.","https://www.theblueline.com/findAJob/view/40109"],
+    "a-sauk-village":["closed","The last Firefighter/EMT or Firefighter/Paramedic round closed Dec 9, 2026.","https://www.theblueline.com/findAJob/view/40109","2026-12-09"],
     "a-lansing":["closed","The last Firefighter/Paramedic round closed Nov 18, 2026.","https://www.theblueline.com/findAJob/view/40081","2026-11-18"],
     "a-braidwood":["closed","The last Firefighter/EMT or Paramedic round closed Nov 16, 2026. Still takes part-time applications.","https://braidwoodfire.org/employment/","2026-11-16"],
     "a-hanover-park":["rolling","Ongoing full-time Firefighter/Paramedic and part-time Firefighter/EMT testing through National Testing Network.","https://candidates.nationaltestingnetwork.com/#/jobs/1894"],
@@ -45,7 +45,11 @@ window.LADDER_AREA = {
     "a-robbins":["rolling","Hiring part-time Firefighter/EMT-B and part-time EMT-Basic through National Testing Network.","https://candidates.nationaltestingnetwork.com/#/jobs/2402"],
     "a-long-grove":["rolling","Hiring part-time Firefighter/Paramedics through National Testing Network ($22.66–$28.35 an hour).","https://candidates.nationaltestingnetwork.com/#/jobs/2197"],
     "a-chicago-heights":["closed","The last Firefighter/Paramedic round closed Oct 26, 2026.","https://www.theblueline.com/findAJob/view/39383","2026-10-26"],
-    "a-pingree-grove-countryside-fpd":["open","Firefighter/Paramedic testing through National Testing Network. Applications close Dec 18, 2026.","https://candidates.nationaltestingnetwork.com/#/jobs/3229"]
+    "a-pingree-grove-countryside-fpd":["open","Firefighter/Paramedic testing through National Testing Network. Applications close Dec 18, 2026.","https://candidates.nationaltestingnetwork.com/#/jobs/3229"],
+    "a-north-chicago":["open","Firefighter/Paramedic testing through National Testing Network. Applications close Jan 15, 2027.","https://candidates.nationaltestingnetwork.com/#/jobs/2486"],
+    "a-roberts-park-fpd":["open","Firefighter/Paramedic testing through National Testing Network. Applications close Jan 22, 2027.","https://candidates.nationaltestingnetwork.com/#/jobs/3047"],
+    "a-lincolnshire-riverwoods":["open","Firefighter/Paramedic testing through National Testing Network. Applications close Jan 15, 2027.","https://candidates.nationaltestingnetwork.com/#/jobs/2398"],
+    "a-pleasantview-fpd":["open","Firefighter/Paramedic testing through Public Safety Testing. The testing deadline is Jan 15, 2027.","https://www.publicsafetytesting.com/career-path/positions/firefighter"]
   },
   rows: [
 ["a-addison","Addison","Addison","DuPage",41.934,-88.005,3,5656,5811,5828],
