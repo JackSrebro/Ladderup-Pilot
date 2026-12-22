@@ -1,6 +1,6 @@
 {
-  "deptCursor": 25,
-  "lastMonthly": "2026-11-17",
+  "deptCursor": 78,
+  "lastMonthly": "2026-12-21",
   "log": [
     {
       "date": "2026-11-17",
@@ -60,6 +60,21 @@
       ],
       "pending": [],
       "note": "Weekly run only (monthly due from Dec 15). Jobs: +North Chicago, +Roberts Park FPD, +Lincolnshire-Riverwoods FPD, +Pleasantview FPD, +Alsip, +Argonne National Laboratory; removed Sauk Village (closed Dec 9). Mount Prospect now shows a Jan 15, 2027 deadline. MCC paramedic page moved (new URL and 2026-27 cost). IFSI: 119 classes (168 sessions). Romeoville catalog not re-read."
+    },
+    {
+      "date": "2026-12-21",
+      "done": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "pending": [],
+      "note": "Monthly run. Rotation checked the next 25 departments (Antioch through Burbank) and gave all 25 full entries; next is Burlington (cursor 78 in the new list). Jobs: +Chicago Ridge, +Troy, +Lake Zurich, +Mundelein (full-time) and +Antioch, +Beecher, +Bristol Kendall, +Barrington Countryside, +Batavia, +Elburn (part-time); removed Hoffman Estates, Marengo, Oakbrook Terrace, Franklin Park, Carpentersville, Pingree Grove, Elburn (closed) and Homer (no longer posted). applytoserve.com and the National Testing Network exam calendar (candidates.nationaltestingnetwork.com/#/site-schedule) are useful extra sources: the calendar gave MABAS 24 and MAAC CPAT dates. IFSI: 121 classes (168 sessions). Run totals sheet unchanged."
     }
   ]
 }
