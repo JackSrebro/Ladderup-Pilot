@@ -5561,7 +5561,7 @@ window.LADDER_DATA.whatsNew = {
    "h": "Part-Time",
    "go": "jobs",
    "link": "View on the Job Board",
-   "t": "6 new part-time or paid-on-call jobs: Antioch FPD, Beecher FPD, and Bristol Kendall FPD, and more."
+   "t": "6 new part-time or paid-on-call jobs: Antioch FPD, Beecher FPD, Bristol Kendall FPD, and more."
   },
   {
    "h": "Started Hiring",

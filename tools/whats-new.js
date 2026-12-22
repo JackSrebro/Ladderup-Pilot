@@ -20,7 +20,7 @@ function whatsNew(b, bA, a, aA, date){
   const started = [...hA].filter(id => !hB.has(id)).map(deptName), stopped = [...hB].filter(id => !hA.has(id)).map(deptName);
   const bP = byId(b.programs), newProg = a.programs.filter(p => !bP[p.id]);
   const opened = a.programs.filter(p => bP[p.id] && p.status === "open" && bP[p.id].status !== "open");
-  const sessions = s => new Set((s.sessions || []).map(x => x.date || JSON.stringify(x)));
+  const sessions = s => new Set((s.sessions || []).map(x => x.d || x.date || JSON.stringify(x)));
   const bC = byId((b.cpat || {}).sites || []); let cpatNew = 0;
   ((a.cpat || {}).sites || []).forEach(s => { const old = bC[s.id] ? sessions(bC[s.id]) : new Set(); sessions(s).forEach(d => { if(!old.has(d)) cpatNew++ }) });
   const ceKey = c => (c.provider || "") + "|" + (c.name || "") + "|" + (c.city || "");
@@ -34,7 +34,7 @@ function whatsNew(b, bA, a, aA, date){
       t: newFull.length === 1 ? `${newFull[0].dept} is hiring a ${newFull[0].title}.` : `${plural(newFull.length, "new full-time job")}, including ${list(named)}.`});
     sum.push(`<b>${plural(newFull.length, "new full-time job")}</b>`);
   }
-  if(newPart.length){ items.push({h: "Part-Time", go: "jobs", link: "View on the Job Board", t: `${plural(newPart.length, "new part-time or paid-on-call job")}: ${list(newPart.slice(0, 3).map(j => j.dept))}${newPart.length > 3 ? ", and more" : ""}.`});
+  if(newPart.length){ items.push({h: "Part-Time", go: "jobs", link: "View on the Job Board", t: `${plural(newPart.length, "new part-time or paid-on-call job")}: ${newPart.length > 3 ? newPart.slice(0, 3).map(j => j.dept).join(", ") + ", and more" : list(newPart.map(j => j.dept))}.`});
     sum.push(`<b>${plural(newPart.length, "part-time job")}</b> added`) }
   if(started.length){ items.push({h: "Started Hiring", go: "depts", link: "See Departments", t: `${list(started)}.`});
     sum.push(`<b>${plural(started.length, "department")}</b> started hiring`) }
